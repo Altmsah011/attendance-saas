@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة السوبر أدمن</title>
+<meta name="theme-color" content="#234f3a">
+<title>لوحة التحكم</title>
 <style>
 :root {
   --ink: #1c1f26;
@@ -15,299 +16,184 @@
   --clay: #b5503a;
   --amber: #b8842a;
   --muted: #6b6657;
+  --ok-bg: #e7f1ea;
+  --warn-bg: #f4ecd9;
+  --bad-bg: #fbeae6;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body {
   margin: 0; padding: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-  min-height: 100vh;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
 }
-body { display: flex; flex-direction: column; align-items: center; padding: 20px 16px 40px; }
-.wrap { width: 100%; max-width: 640px; }
-.hidden { display: none !important; }
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
-.topbar h1 { font-size: 19px; color: var(--moss-dark); margin: 0; }
-.btn-logout {
-  background: transparent;
-  border: 1.5px solid var(--clay);
-  color: var(--clay);
-  padding: 7px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  cursor: pointer;
-}
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 2px rgba(28,31,38,0.04);
-}
-.card h2 { font-size: 15px; margin: 0 0 14px; color: var(--moss-dark); }
-.field { margin-bottom: 12px; }
-.field label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
-.field input, .field select {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 14px;
-  background: var(--paper);
-}
-.field input:focus, .field select:focus { outline: 2px solid var(--moss); outline-offset: 1px; }
-.row-2 { display: flex; gap: 10px; }
-.row-2 .field { flex: 1; }
-.row-3 { display: flex; gap: 10px; }
-.row-3 .field { flex: 1; }
+body { min-height: 100vh; }
+button { font-family: inherit; }
+h2, h3 { margin: 0; }
+
+.gate { text-align: center; padding: 80px 16px; color: var(--muted); }
+.shell { max-width: 760px; margin: 0 auto; padding: 14px 14px 70px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.topbar h1 { font-size: 18px; color: var(--moss-dark); margin: 0; }
+
+/* ---------- أزرار ---------- */
 .btn {
-  padding: 11px 18px;
-  border-radius: 10px;
-  border: none;
-  font-size: 14px;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  background: var(--moss-dark);
-  color: #fff;
+  min-height: 48px; padding: 12px 18px; border: 0; border-radius: 12px;
+  font-size: 16px; font-weight: 700; background: var(--moss-dark); color: #fff; cursor: pointer;
 }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.company-item, .employee-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
+.btn-block { display: block; width: 100%; }
+.btn-outline { background: transparent; border: 1.5px solid var(--moss); color: var(--moss-dark); }
+.btn-danger { background: var(--clay); }
+.btn-danger-outline { background: transparent; border: 1.5px solid var(--clay); color: var(--clay); }
+.btn-ghost { background: transparent; border: 1.5px solid var(--line); color: var(--muted); }
+.btn-s {
+  min-height: 42px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--moss);
+  background: transparent; color: var(--moss-dark); font-size: 14px; font-weight: 700; cursor: pointer;
 }
-.company-item:last-child, .employee-item:last-child { border-bottom: none; }
-.company-item .name, .employee-item .name { font-weight: 700; font-size: 15px; }
-.company-item .date, .employee-item .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.company-item .cid { font-size: 11px; color: var(--muted); font-family: monospace; margin-top: 2px; }
-.empty-state { text-align: center; padding: 20px 10px; color: var(--muted); font-size: 14px; }
-.hint { font-size: 12px; color: var(--muted); margin-top: -4px; margin-bottom: 12px; }
-.btn-delete {
-  background: transparent;
-  border: 1.5px solid var(--clay);
-  color: var(--clay);
-  padding: 7px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  cursor: pointer;
-  white-space: nowrap;
+.btn-s.warn { border-color: var(--amber); color: var(--amber); }
+.btn-s.bad { border-color: var(--clay); color: var(--clay); }
+.btn-s:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- كروت ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(28,31,38,0.04);
 }
-.btn-delete:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn-secondary {
-  background: transparent;
-  border: 1.5px solid var(--moss);
-  color: var(--moss-dark);
-  padding: 10px;
-  border-radius: 10px;
-  font-size: 14px;
-  cursor: pointer;
-  width: 100%;
-  margin-bottom: 10px;
+.card h3 { font-size: 16px; color: var(--moss-dark); margin-bottom: 12px; }
+.card.danger { border-color: #e8c4bb; }
+.card.danger h3 { color: var(--clay); }
+.hint { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0 0 12px; }
+.empty { text-align: center; padding: 28px 12px; color: var(--muted); font-size: 15px; }
+.count { font-size: 13px; color: var(--muted); margin: 4px 2px 8px; }
+
+/* ---------- الشاشة الرئيسية ---------- */
+.home-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.home-head h2 { font-size: 20px; color: var(--ink); }
+.grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 620px) { .grid { grid-template-columns: 1fr 1fr; } }
+.company-card {
+  display: block; width: 100%; text-align: right; background: var(--card);
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(28,31,38,0.04); color: var(--ink); font-size: 15px;
 }
-.btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
-.item-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.btn-small {
-  background: transparent;
-  border: 1.5px solid var(--moss);
-  color: var(--moss-dark);
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  cursor: pointer;
-  white-space: nowrap;
+.company-card:active { transform: scale(0.99); }
+.company-card.is-off { background: #faf6f4; }
+.cc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.cc-name { font-size: 18px; font-weight: 700; }
+.cc-line { margin-top: 6px; color: #3a3d46; }
+.ok-text { color: var(--moss); font-weight: 700; }
+.warn-text { color: var(--amber); font-weight: 700; }
+
+.badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.badge.ok { background: var(--ok-bg); color: var(--moss-dark); }
+.badge.off { background: var(--warn-bg); color: var(--amber); }
+.badge.bad { background: var(--bad-bg); color: var(--clay); }
+
+/* ---------- داخل الشركة ---------- */
+.crumb { margin-bottom: 10px; }
+.company-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.company-head h2 { font-size: 21px; }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0; }
+.tab {
+  padding: 13px 2px; text-align: center; font-size: 14px; font-weight: 700; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer;
 }
-.btn-small:disabled { opacity: 0.5; cursor: not-allowed; }
-.company-item, .employee-item { flex-wrap: wrap; gap: 8px; }
-.edit-panel {
-  display: none;
-  width: 100%;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 14px;
-  margin-top: 10px;
+.tab.active { background: var(--moss-dark); border-color: var(--moss-dark); color: #fff; }
+.bar { display: flex; gap: 8px; margin-bottom: 12px; }
+.search {
+  flex: 1; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px;
+  font-family: inherit; font-size: 16px; background: var(--card);
 }
-.edit-panel.open { display: block; }
-.edit-panel .field { margin-bottom: 10px; }
-.edit-panel .row-2 { display: flex; gap: 10px; }
-.edit-panel .row-2 .field { flex: 1; }
-.edit-panel-actions { display: flex; gap: 8px; margin-top: 4px; }
-.btn-save {
-  flex: 1; padding: 9px; border: none; border-radius: 8px; font-size: 13px;
-  font-weight: 700; cursor: pointer; color: #fff; background: var(--moss-dark);
+
+/* ---------- صفوف القوائم ---------- */
+.row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+.row.off { background: #faf8f3; }
+.row-title { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.row-sub { font-size: 13px; color: var(--muted); margin-top: 3px; word-break: break-all; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.panel { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.panel-actions { display: flex; gap: 8px; margin-top: 6px; }
+.panel-actions .btn { flex: 1; min-height: 44px; font-size: 15px; }
+.danger-link { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+
+/* ---------- الفورمات ---------- */
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.field input, .field select {
+  width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 12px;
+  font-family: inherit; font-size: 16px; background: var(--paper);
 }
-.btn-cancel {
-  flex: 1; padding: 9px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 13px;
-  font-weight: 700; cursor: pointer; color: var(--muted); background: transparent;
+.field input:focus, .field select:focus, .search:focus { outline: 2px solid var(--moss); outline-offset: 1px; }
+.row-2 { display: flex; gap: 10px; }
+.row-2 .field { flex: 1; min-width: 0; }
+.row-3 { display: flex; gap: 8px; }
+.row-3 .field { flex: 1; min-width: 0; }
+.ltr { direction: ltr; text-align: left; }
+code.secret { direction: ltr; unicode-bidi: embed; background: #f1f6f3; padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+
+/* ---------- معالج إضافة شركة ---------- */
+.steps { display: flex; gap: 8px; margin: 14px 0; }
+.step {
+  flex: 1; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted);
+  padding: 10px 4px; border-radius: 10px; background: var(--card); border: 1px solid var(--line);
 }
+.step span { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; background: var(--line); color: var(--ink); margin-left: 6px; font-size: 12px; }
+.step.on { border-color: var(--moss); color: var(--moss-dark); }
+.step.on span, .step.done span { background: var(--moss); color: #fff; }
+.step.done { color: var(--moss-dark); }
+.wiz-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.wiz-actions .btn { flex: 1; min-width: 120px; }
+
+/* ---------- نافذة التأكيد الكتابي ---------- */
+.overlay {
+  position: fixed; inset: 0; background: rgba(28,31,38,0.55); display: flex;
+  align-items: center; justify-content: center; padding: 16px; z-index: 900;
+}
+.dialog { background: var(--card); border-radius: 16px; padding: 20px; width: 100%; max-width: 420px; }
+.dialog h3 { color: var(--clay); font-size: 18px; margin-bottom: 8px; }
+.dialog p { font-size: 14px; line-height: 1.7; color: #3a3d46; margin: 0 0 12px; }
+.dialog .expect { background: var(--bad-bg); border-radius: 8px; padding: 8px 10px; font-weight: 700; margin-bottom: 10px; word-break: break-word; }
+.dialog input { width: 100%; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 16px; font-family: inherit; }
+.dialog-actions { display: flex; gap: 8px; margin-top: 14px; }
+.dialog-actions .btn { flex: 1; }
+
+/* ---------- Toast ---------- */
 .toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: var(--ink);
-  color: #fff;
-  padding: 13px 20px;
-  border-radius: 10px;
-  font-size: 14px;
-  max-width: 90%;
-  text-align: center;
-  opacity: 0;
-  transition: all 0.25s ease;
-  pointer-events: none;
-  z-index: 999;
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: #fff; padding: 13px 20px; border-radius: 12px; font-size: 15px;
+  max-width: 92%; text-align: center; opacity: 0; transition: all 0.25s ease; pointer-events: none; z-index: 999;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast.error { background: var(--clay); }
 .toast.success { background: var(--moss-dark); }
-.gate { text-align: center; padding: 60px 10px; color: var(--muted); }
 </style>
 </head>
 <body>
-<div class="wrap" id="gateWrap">
-  <div class="gate" id="gateMsg">جاري التحقق من الحساب...</div>
+<div class="gate" id="gate">جاري التحقق من الحساب...</div>
+
+<div class="shell" id="app" hidden>
+  <div class="topbar">
+    <h1>لوحة التحكم</h1>
+    <button class="btn-s bad" id="btnLogout">خروج</button>
+  </div>
+  <main id="view"></main>
 </div>
 
-<div class="wrap" id="app" style="display:none;">
-  <div class="topbar">
-    <h1>لوحة السوبر أدمن</h1>
-    <button class="btn-logout" id="btnLogout">خروج</button>
-  </div>
-
-  <div class="card">
-    <h2>إضافة شركة جديدة</h2>
-    <div class="field">
-      <label for="companyName">اسم الشركة</label>
-      <input type="text" id="companyName" placeholder="مثال: شركة النور للتجارة">
+<div class="overlay" id="modal" hidden>
+  <div class="dialog">
+    <h3 id="mTitle"></h3>
+    <p id="mMsg"></p>
+    <p style="margin-bottom:6px;">اكتب النص ده بالظبط عشان تقدر تأكد:</p>
+    <div class="expect" id="mExpected"></div>
+    <input type="text" id="mInput" autocomplete="off">
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" id="mCancel">إلغاء</button>
+      <button class="btn btn-danger" id="mOk" disabled>مسح نهائي</button>
     </div>
-    <button class="btn" id="btnAddCompany">إضافة الشركة</button>
-  </div>
-
-  <div class="card">
-    <h2>الشركات المسجلة</h2>
-    <div class="hint">مسح الشركة بيمسح كل موظفيها وبياناتهم من هنا، لكن حسابات الدخول (الإيميل/الباسورد) بتاعتهم بتفضل موجودة في Authentication ولازم تتمسح يدوي من هناك.</div>
-    <div id="companiesList"><div class="empty-state">جاري التحميل...</div></div>
-  </div>
-
-  <div class="card">
-    <h2>إعدادات تليجرام للشركة</h2>
-    <div class="hint">كل شركة ليها بوت تليجرام خاص بيها، والإشعارات (حضور، انصراف، طلبات إجازة) بتوصل لمدير الشركة على رقم الشات اللي هتكتبه هنا.</div>
-    <div class="field">
-      <label for="tgCompanySelect">الشركة</label>
-      <select id="tgCompanySelect"></select>
-    </div>
-    <div class="field">
-      <label for="tgBotKey">اسم البوت (إنجليزي صغير، من غير مسافات)</label>
-      <input type="text" id="tgBotKey" placeholder="مثال: xceed" dir="ltr">
-    </div>
-    <div class="hint">لازم يكون في Cloudflare سر (Secret) اسمه <b id="tgSecretName" dir="ltr">BOT_TOKEN_</b> وقيمته توكن البوت من BotFather.</div>
-    <div class="field">
-      <label for="tgChatId">رقم الشات (Chat ID) لمدير الشركة</label>
-      <input type="text" id="tgChatId" placeholder="مثال: 7321301285" dir="ltr">
-    </div>
-    <button class="btn" id="btnSaveTelegram">حفظ إعدادات تليجرام</button>
-    <button class="btn-secondary" id="btnTestTelegram" style="margin-top:10px;">📨 ابعت رسالة تجربة</button>
-    <div class="hint" style="margin-top:0;">رسالة التجربة بتستخدم القيم المحفوظة، فاحفظ الأول وبعدين جرّب. ولازم مدير الشركة يكون فتح البوت وداس Start.</div>
-  </div>
-
-  <div class="card">
-    <h2>إضافة موظف</h2>
-    <div class="field">
-      <label for="empCompanySelect">الشركة</label>
-      <select id="empCompanySelect"></select>
-    </div>
-    <div class="field">
-      <label for="empName">اسم الموظف</label>
-      <input type="text" id="empName" placeholder="مثال: محمد أحمد">
-    </div>
-    <div class="row-2">
-      <div class="field">
-        <label for="empEmail">البريد الإلكتروني (لتسجيل الدخول)</label>
-        <input type="email" id="empEmail" placeholder="employee@example.com">
-      </div>
-      <div class="field">
-        <label for="empPassword">كلمة مرور مبدئية</label>
-        <input type="text" id="empPassword" placeholder="6 حروف على الأقل">
-      </div>
-    </div>
-    <div class="row-3">
-      <div class="field"><label for="balAnnual">رصيد سنوية</label><input type="number" id="balAnnual" value="21"></div>
-      <div class="field"><label for="balSick">رصيد مرضية</label><input type="number" id="balSick" value="10"></div>
-      <div class="field"><label for="balEmergency">رصيد طارئة</label><input type="number" id="balEmergency" value="6"></div>
-    </div>
-    <div class="hint">رصيد "بدون مرتب" و"الرسمية" بيتسجلوا تلقائي وميتحطوش يدوي.</div>
-    <button class="btn" id="btnAddEmployee">إضافة الموظف</button>
-  </div>
-
-  <div class="card">
-    <h2>موظفو الشركة المختارة</h2>
-    <div id="employeesList"><div class="empty-state">اختر شركة من فوق الأول</div></div>
-  </div>
-
-  <div class="card">
-    <h2>إضافة أدمن للشركة</h2>
-    <div class="hint">أدمن الشركة يقدر يشوف كل موظفيها وسجلات حضورهم وأوفر التايم بتاعهم، ويوافق أو يرفض طلبات إجازتهم — من صفحة admin.html.</div>
-    <div class="field">
-      <label for="adminCompanySelect">الشركة</label>
-      <select id="adminCompanySelect"></select>
-    </div>
-    <div class="field">
-      <label for="adminName">اسم الأدمن</label>
-      <input type="text" id="adminName" placeholder="مثال: سارة محمود">
-    </div>
-    <div class="row-2">
-      <div class="field">
-        <label for="adminEmail">البريد الإلكتروني (لتسجيل الدخول)</label>
-        <input type="email" id="adminEmail" placeholder="admin@example.com">
-      </div>
-      <div class="field">
-        <label for="adminPassword">كلمة مرور مبدئية</label>
-        <input type="text" id="adminPassword" placeholder="6 حروف على الأقل">
-      </div>
-    </div>
-    <button class="btn" id="btnAddAdmin">إضافة الأدمن</button>
-  </div>
-
-  <div class="card">
-    <h2>أدمنية الشركة المختارة</h2>
-    <div id="adminsList"><div class="empty-state">اختر شركة من فوق الأول</div></div>
-  </div>
-
-  <div class="card">
-    <h2>إدارة فروع الشركة</h2>
-    <div class="hint">الفروع دي بيتقارن بيها موقع الموظف وقت تسجيل الحضور. من غير فروع، هيتسجل الحضور من غير أي تحقق من الموقع.</div>
-    <div class="field">
-      <label for="branchCompanySelect">الشركة</label>
-      <select id="branchCompanySelect"></select>
-    </div>
-    <div class="field">
-      <label for="branchName">اسم الفرع</label>
-      <input type="text" id="branchName" placeholder="مثال: فرع المعادي">
-    </div>
-    <div class="row-3">
-      <div class="field"><label for="branchLat">خط العرض (Lat)</label><input type="text" id="branchLat" placeholder="30.0131"></div>
-      <div class="field"><label for="branchLng">خط الطول (Lng)</label><input type="text" id="branchLng" placeholder="31.2089"></div>
-      <div class="field"><label for="branchRadius">النطاق (متر)</label><input type="number" id="branchRadius" value="150"></div>
-    </div>
-    <button class="btn-secondary" id="btnUseMyLocation">📍 استخدم موقعي الحالي</button>
-    <button class="btn" id="btnAddBranch">إضافة الفرع</button>
-    <button class="btn-cancel hidden" id="btnCancelBranchEdit" style="width:100%;margin-top:8px;">إلغاء التعديل</button>
-  </div>
-
-  <div class="card">
-    <h2>فروع الشركة المختارة</h2>
-    <div id="branchesList"><div class="empty-state">اختر شركة من فوق الأول</div></div>
   </div>
 </div>
 
@@ -316,269 +202,749 @@ body { display: flex; flex-direction: column; align-items: center; padding: 20px
 <script type="module">
 import {
   auth, db, onAuthStateChanged, signOut, createEmployeeAuthAccount, sendPasswordResetEmail,
-  doc, setDoc, getDoc, updateDoc, deleteDoc, addDoc, collection, getDocs, query, orderBy, serverTimestamp
+  doc, setDoc, getDoc, updateDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp
 } from './firebase-config.js';
 
 const WORKER_URL = 'https://attendance-notifications.altmsah0110.workers.dev/notify';
+const TZ = 'Africa/Cairo';
+const LEAVE_TYPES = ['Annual', 'Sick', 'Emergency', 'Unpaid', 'Official'];
 
-let companiesCache = [];
-let editingBranchIndex = null;
+const $ = (id) => document.getElementById(id);
 
-function showToast(msg, type = '') {
-  const t = document.getElementById('toast');
+// ======================== حالة الصفحة ========================
+let companies = [];            // كل الشركات [{ id, ...data }]
+let stats = {};                // إحصائيات كل شركة { employees, active, present }
+let cur = { id: null, tab: 'employees', employees: [], admins: [], branches: [], editingBranch: null };
+let wiz = freshWiz();
+let routeToken = 0;
+
+function freshWiz() { return { step: 1, name: '', branch: null, admin: null }; }
+
+// ======================== أدوات عامة ========================
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, (ch) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+}
+
+function normalize(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+
+function toast(msg, type = '') {
+  const t = $('toast');
   t.textContent = msg;
   t.className = 'toast show ' + type;
-  setTimeout(() => { t.className = 'toast ' + type; }, 3000);
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.className = 'toast ' + type; }, 3400);
 }
 
-function showGate(text) {
-  document.getElementById('gateMsg').textContent = text;
-  document.getElementById('gateWrap').style.display = 'block';
-  document.getElementById('app').style.display = 'none';
-}
+function todayStr() { return new Date().toLocaleDateString('en-CA', { timeZone: TZ }); }
+function tsMillis(t) { return t && typeof t.toMillis === 'function' ? t.toMillis() : 0; }
+function loadingHtml() { return '<div class="empty">جاري التحميل...</div>'; }
+function emptyHtml(msg) { return '<div class="empty">' + esc(msg) + '</div>'; }
 
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-// بيحط الاختيارات الجديدة في القائمة المنسدلة مع الحفاظ على الشركة اللي كانت مختارة
-function setSelectOptions(selectEl, html) {
-  const prev = selectEl.value;
-  selectEl.innerHTML = html;
-  if (prev && Array.from(selectEl.options).some((o) => o.value === prev)) {
-    selectEl.value = prev;
+function authErrMsg(err, fallback) {
+  switch (err && err.code) {
+    case 'auth/email-already-in-use': return 'البريد الإلكتروني ده مستخدم بالفعل';
+    case 'auth/invalid-email': return 'البريد الإلكتروني مش صحيح';
+    case 'auth/weak-password': return 'كلمة المرور ضعيفة، لازم 6 حروف على الأقل';
+    case 'permission-denied': return 'قواعد الأمان رفضت العملية دي';
+    default: return fallback;
   }
 }
 
-// ===== حماية الصفحة: لازم يكون مسجل دخول ودوره superadmin =====
+// بيعطّل الزرار وقت التنفيذ وبيرجعه بعدها
+async function withBusy(btn, busyText, fn) {
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = busyText;
+  try { return await fn(); }
+  finally { btn.disabled = false; btn.textContent = original; }
+}
+
+// نافذة تأكيد بالكتابة (للمسح النهائي)
+function typedConfirm({ title, message, expected, okLabel }) {
+  return new Promise((resolve) => {
+    $('mTitle').textContent = title;
+    $('mMsg').textContent = message;
+    $('mExpected').textContent = expected;
+    $('mInput').value = '';
+    $('mOk').textContent = okLabel || 'مسح نهائي';
+    $('mOk').disabled = true;
+    $('modal').hidden = false;
+    $('mInput').focus();
+    const close = (val) => {
+      $('modal').hidden = true;
+      $('mInput').oninput = null; $('mOk').onclick = null; $('mCancel').onclick = null;
+      resolve(val);
+    };
+    $('mInput').oninput = () => { $('mOk').disabled = normalize($('mInput').value) !== normalize(expected); };
+    $('mOk').onclick = () => close(true);
+    $('mCancel').onclick = () => close(false);
+  });
+}
+
+// ======================== حماية الصفحة ========================
 onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    window.location.href = 'index.html';
-    return;
-  }
-
+  if (!user) { window.location.href = 'index.html'; return; }
   try {
     const userDoc = await getDoc(doc(db, 'users', user.uid));
     if (!userDoc.exists() || userDoc.data().role !== 'superadmin') {
-      showGate('الحساب ده مش سوبر أدمن، مفيش صلاحية دخول للصفحة دي');
+      $('gate').textContent = 'الحساب ده مش سوبر أدمن، مفيش صلاحية دخول للصفحة دي';
       setTimeout(() => { window.location.href = 'index.html'; }, 2000);
       return;
     }
-
-    document.getElementById('gateWrap').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    await loadCompanies();
+    $('gate').hidden = true;
+    $('app').hidden = false;
+    window.addEventListener('hashchange', route);
+    await route();
   } catch (err) {
-    showGate('حصل خطأ أثناء التحقق من الحساب');
+    $('gate').textContent = 'حصل خطأ أثناء التحقق من الحساب';
   }
 });
 
-document.getElementById('btnLogout').addEventListener('click', async () => {
+$('btnLogout').addEventListener('click', async () => {
   await signOut(auth);
   window.location.href = 'index.html';
 });
 
-// ===== إضافة شركة جديدة =====
-document.getElementById('btnAddCompany').addEventListener('click', async () => {
-  const nameInput = document.getElementById('companyName');
-  const name = nameInput.value.trim();
-  if (!name) { showToast('اكتب اسم الشركة الأول', 'error'); return; }
+// ======================== التنقل (hash) ========================
+function parseHash() {
+  const h = location.hash.replace(/^#/, '');
+  if (h === 'new') return { view: 'new' };
+  const m = h.match(/^c\/([A-Za-z0-9]+)(?:\/(employees|branches|admins|settings))?$/);
+  if (m) return { view: 'company', id: m[1], tab: m[2] || 'employees' };
+  return { view: 'home' };
+}
 
-  const btn = document.getElementById('btnAddCompany');
-  btn.disabled = true;
-  btn.textContent = 'جاري الإضافة...';
+function go(hash) {
+  if (location.hash === hash) route();
+  else location.hash = hash;
+}
 
-  try {
-    await addDoc(collection(db, 'companies'), {
-      name: name,
-      branches: [],
-      leaveTypes: ['Annual', 'Sick', 'Emergency', 'Unpaid', 'Official'],
-      botKey: '',
-      telegramChatId: '',
-      createdAt: serverTimestamp()
-    });
-    nameInput.value = '';
-    showToast('تمت إضافة الشركة بنجاح', 'success');
+function isCurrent(id, tab) {
+  const r = parseHash();
+  return r.view === 'company' && r.id === id && (!tab || r.tab === tab);
+}
+
+async function route() {
+  const token = ++routeToken;
+  const r = parseHash();
+
+  if (r.view === 'home') {
+    $('view').innerHTML = loadingHtml();
     await loadCompanies();
-  } catch (err) {
-    showToast('حصل خطأ أثناء الإضافة', 'error');
+    await loadStats();
+    if (token !== routeToken) return;
+    renderHome();
+    return;
   }
 
-  btn.disabled = false;
-  btn.textContent = 'إضافة الشركة';
-});
+  if (r.view === 'new') {
+    renderWizard();
+    return;
+  }
 
-// ===== عرض الشركات + تعبئة القائمة المنسدلة =====
+  if (!companies.find((x) => x.id === r.id)) await loadCompanies();
+  const c = companies.find((x) => x.id === r.id);
+  if (token !== routeToken) return;
+  if (!c) { toast('الشركة مش موجودة', 'error'); location.hash = ''; return; }
+
+  cur.id = c.id;
+  cur.tab = r.tab;
+  renderCompanyShell(c);
+  await renderTab(c);
+}
+
+// ======================== تحميل البيانات ========================
 async function loadCompanies() {
-  const listEl = document.getElementById('companiesList');
-  const selectEl = document.getElementById('empCompanySelect');
-  const adminSelectEl = document.getElementById('adminCompanySelect');
-  const branchSelectEl = document.getElementById('branchCompanySelect');
-  const tgSelectEl = document.getElementById('tgCompanySelect');
-
   try {
-    const q = query(collection(db, 'companies'), orderBy('createdAt', 'desc'));
-    const snap = await getDocs(q);
-
-    companiesCache = [];
-    snap.forEach((docSnap) => {
-      companiesCache.push({ id: docSnap.id, ...docSnap.data() });
-    });
-
-    if (companiesCache.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">لا توجد شركات مسجلة بعد</div>';
-      selectEl.innerHTML = '<option value="">لا توجد شركات</option>';
-      adminSelectEl.innerHTML = '<option value="">لا توجد شركات</option>';
-      branchSelectEl.innerHTML = '<option value="">لا توجد شركات</option>';
-      tgSelectEl.innerHTML = '<option value="">لا توجد شركات</option>';
-      fillTelegramForm('');
-      document.getElementById('employeesList').innerHTML = '<div class="empty-state">مفيش شركات لسه</div>';
-      document.getElementById('adminsList').innerHTML = '<div class="empty-state">مفيش شركات لسه</div>';
-      document.getElementById('branchesList').innerHTML = '<div class="empty-state">مفيش شركات لسه</div>';
-      return;
-    }
-
-    let html = '';
-    let selectHtml = '';
-    companiesCache.forEach((c) => {
-      const dateStr = c.createdAt && c.createdAt.toDate
-        ? c.createdAt.toDate().toLocaleDateString('ar-EG')
-        : '—';
-      const tgStatus = (c.botKey && c.telegramChatId)
-        ? '✅ مفعّل (' + escapeHtml(c.botKey) + ')'
-        : '⚠️ غير مفعّل';
-      html += `<div class="company-item">
-        <div>
-          <div class="name">${escapeHtml(c.name)}</div>
-          <div class="date">أُضيفت في ${dateStr}</div>
-          <div class="date">تليجرام: ${tgStatus}</div>
-          <div class="cid">${c.id}</div>
-        </div>
-        <div class="item-actions">
-          <button class="btn-small" data-rename-company-id="${c.id}" data-company-name="${escapeHtml(c.name)}">✏️ تعديل الاسم</button>
-          <button class="btn-delete" data-company-id="${c.id}" data-company-name="${escapeHtml(c.name)}">حذف</button>
-        </div>
-      </div>`;
-      selectHtml += `<option value="${c.id}">${escapeHtml(c.name)}</option>`;
-    });
-    listEl.innerHTML = html;
-    setSelectOptions(selectEl, selectHtml);
-    setSelectOptions(adminSelectEl, selectHtml);
-    setSelectOptions(branchSelectEl, selectHtml);
-    setSelectOptions(tgSelectEl, selectHtml);
-
-    listEl.querySelectorAll('.btn-delete').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        deleteCompany(btn.dataset.companyId, btn.dataset.companyName);
-      });
-    });
-    listEl.querySelectorAll('[data-rename-company-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        renameCompany(btn.dataset.renameCompanyId, btn.dataset.companyName);
-      });
-    });
-
-    fillTelegramForm(tgSelectEl.value);
-    await loadEmployees(selectEl.value);
-    await loadAdmins(adminSelectEl.value);
-    await loadBranches(branchSelectEl.value);
+    const snap = await getDocs(collection(db, 'companies'));
+    companies = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    companies.sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
   } catch (err) {
-    listEl.innerHTML = '<div class="empty-state">تعذر تحميل قائمة الشركات</div>';
+    toast('تعذر تحميل الشركات', 'error');
   }
 }
 
-// ===== مسح شركة (وكل موظفيها) =====
-async function deleteCompany(companyId, companyName) {
-  const sure = confirm('متأكد إنك عايز تمسح شركة "' + companyName + '" وكل موظفيها؟ الإجراء ده مينفعش يترجع.');
-  if (!sure) return;
-
-  try {
-    const employeesSnap = await getDocs(collection(db, 'companies', companyId, 'employees'));
-    for (const empDoc of employeesSnap.docs) {
-      await deleteDoc(doc(db, 'companies', companyId, 'employees', empDoc.id));
-      await deleteDoc(doc(db, 'users', empDoc.id)).catch(() => {});
+async function loadStats() {
+  const today = todayStr();
+  stats = {};
+  await Promise.all(companies.map(async (c) => {
+    try {
+      const [empSnap, attSnap] = await Promise.all([
+        getDocs(collection(db, 'companies', c.id, 'employees')),
+        getDocs(query(collection(db, 'companies', c.id, 'attendance'), where('date', '==', today)))
+      ]);
+      const emps = empSnap.docs.map((d) => d.data());
+      const present = new Set(attSnap.docs.map((d) => d.data().employeeId));
+      stats[c.id] = {
+        employees: emps.length,
+        active: emps.filter((e) => e.status === 'Active').length,
+        present: present.size
+      };
+    } catch (err) {
+      stats[c.id] = null;
     }
-    const adminsSnap = await getDocs(collection(db, 'companies', companyId, 'admins'));
-    for (const adminDoc of adminsSnap.docs) {
-      await deleteDoc(doc(db, 'companies', companyId, 'admins', adminDoc.id));
-      await deleteDoc(doc(db, 'users', adminDoc.id)).catch(() => {});
-    }
-    await deleteDoc(doc(db, 'companies', companyId));
-    showToast('تم مسح الشركة بنجاح', 'success');
-    await loadCompanies();
-  } catch (err) {
-    showToast('حصل خطأ أثناء المسح', 'error');
-  }
+  }));
 }
 
-// ===== تعديل اسم شركة =====
-async function renameCompany(companyId, currentName) {
-  const newName = prompt('اكتب الاسم الجديد للشركة:', currentName);
-  if (newName === null) return; // المستخدم ألغى
-  const trimmed = newName.trim();
-  if (!trimmed || trimmed === currentName) return;
+function currentCompany() { return companies.find((x) => x.id === cur.id); }
 
-  try {
-    await updateDoc(doc(db, 'companies', companyId), { name: trimmed });
-    showToast('تم تعديل اسم الشركة', 'success');
-    await loadCompanies();
-  } catch (err) {
-    showToast('حصل خطأ أثناء التعديل', 'error');
-  }
+async function updateCompany(id, patch) {
+  await updateDoc(doc(db, 'companies', id), patch);
+  const c = companies.find((x) => x.id === id);
+  if (c) Object.assign(c, patch);
 }
 
-// ===== إعدادات تليجرام للشركة =====
-function updateSecretNamePreview() {
-  const key = document.getElementById('tgBotKey').value.trim().toUpperCase();
-  document.getElementById('tgSecretName').textContent = 'BOT_TOKEN_' + key;
+// ======================== الشاشة الرئيسية ========================
+function companyCard(c) {
+  const s = stats[c.id];
+  const susp = c.status === 'Suspended';
+  const tg = c.botKey && c.telegramChatId;
+  const line1 = s ? '👥 ' + s.employees + ' موظف (' + s.active + ' نشط)' : '👥 —';
+  const line2 = s ? '✅ حضر النهاردة: ' + s.present + ' من ' + s.active : '✅ حضر النهاردة: —';
+  return '<button class="company-card ' + (susp ? 'is-off' : '') + '" data-action="open-company" data-id="' + esc(c.id) + '">' +
+    '<div class="cc-top"><span class="cc-name">' + esc(c.name) + '</span>' +
+    (susp ? '<span class="badge bad">موقوفة</span>' : '') + '</div>' +
+    '<div class="cc-line">' + line1 + '</div>' +
+    '<div class="cc-line">' + line2 + '</div>' +
+    '<div class="cc-line">📨 تليجرام: ' + (tg ? '<span class="ok-text">مفعّل</span>' : '<span class="warn-text">غير مفعّل</span>') + '</div>' +
+    '</button>';
 }
 
-function fillTelegramForm(companyId) {
-  const company = companiesCache.find((c) => c.id === companyId);
-  document.getElementById('tgBotKey').value = (company && company.botKey) || '';
-  document.getElementById('tgChatId').value = (company && company.telegramChatId) || '';
-  updateSecretNamePreview();
-}
-
-document.getElementById('tgCompanySelect').addEventListener('change', (e) => {
-  fillTelegramForm(e.target.value);
-});
-document.getElementById('tgBotKey').addEventListener('input', updateSecretNamePreview);
-
-document.getElementById('btnSaveTelegram').addEventListener('click', async () => {
-  const companyId = document.getElementById('tgCompanySelect').value;
-  const botKey = document.getElementById('tgBotKey').value.trim().toLowerCase();
-  const chatId = document.getElementById('tgChatId').value.trim();
-
-  if (!companyId) { showToast('اختار شركة الأول', 'error'); return; }
-  if (!/^[a-z0-9_]{2,30}$/.test(botKey)) {
-    showToast('اسم البوت لازم يكون إنجليزي صغير وأرقام و _ فقط (من 2 لـ 30 حرف)', 'error');
+function renderHome() {
+  cur.id = null;
+  const head = '<div class="home-head"><h2>الشركات (' + companies.length + ')</h2>' +
+    '<button class="btn" data-action="new-company">＋ شركة جديدة</button></div>';
+  if (!companies.length) {
+    $('view').innerHTML = head + '<div class="card"><div class="empty">مفيش شركات لسه. دوس "شركة جديدة" وابدأ.</div></div>';
     return;
   }
-  if (!/^-?\d{5,20}$/.test(chatId)) {
-    showToast('رقم الشات لازم يكون أرقام فقط', 'error');
-    return;
-  }
+  $('view').innerHTML = head + '<div class="grid">' + companies.map(companyCard).join('') + '</div>';
+}
 
-  const btn = document.getElementById('btnSaveTelegram');
+// ======================== شاشة الشركة ========================
+function renderCompanyShell(c) {
+  const susp = c.status === 'Suspended';
+  const tabs = [['employees', 'الموظفين'], ['branches', 'الفروع'], ['admins', 'الأدمنز'], ['settings', 'الإعدادات']];
+  $('view').innerHTML =
+    '<div class="crumb"><button class="btn-s" data-action="go-home">← كل الشركات</button></div>' +
+    '<div class="company-head"><h2>' + esc(c.name) + '</h2>' +
+    (susp ? '<span class="badge bad">موقوفة</span>' : '<span class="badge ok">شغالة</span>') + '</div>' +
+    '<div class="tabs">' + tabs.map((t) =>
+      '<button class="tab ' + (cur.tab === t[0] ? 'active' : '') + '" data-action="tab" data-tab="' + t[0] + '">' + t[1] + '</button>'
+    ).join('') + '</div>' +
+    '<div id="tabBody"></div>';
+}
+
+async function renderTab(c) {
+  try {
+    if (cur.tab === 'employees') await renderEmployeesTab(c);
+    else if (cur.tab === 'branches') await renderBranchesTab(c);
+    else if (cur.tab === 'admins') await renderAdminsTab(c);
+    else renderSettingsTab(c);
+  } catch (err) {
+    console.error(err);
+    if ($('tabBody')) $('tabBody').innerHTML = emptyHtml('حصل خطأ أثناء التحميل، حدّث الصفحة وجرب تاني');
+  }
+}
+
+function refreshCompanyView() {
+  const c = currentCompany();
+  if (!c) return;
+  renderCompanyShell(c);
+  renderTab(c);
+}
+
+// ---------------------------------------------------------------
+// تاب الموظفين
+// ---------------------------------------------------------------
+async function renderEmployeesTab(c) {
+  $('tabBody').innerHTML = loadingHtml();
+  const snap = await getDocs(collection(db, 'companies', c.id, 'employees'));
+  if (!isCurrent(c.id, 'employees')) return;
+  cur.employees = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ar'));
+
+  $('tabBody').innerHTML =
+    '<div class="bar">' +
+      '<input type="search" id="empSearch" class="search" placeholder="🔍 دوّر باسم الموظف أو إيميله">' +
+      '<button class="btn" data-action="emp-toggle-add">＋ موظف</button>' +
+    '</div>' +
+    '<div class="card" id="empAddBox" hidden>' +
+      '<h3>إضافة موظف جديد</h3>' +
+      '<div class="field"><label for="nEmpName">اسم الموظف</label><input type="text" id="nEmpName" placeholder="مثال: محمد أحمد"></div>' +
+      '<div class="field"><label for="nEmpEmail">البريد الإلكتروني (لتسجيل الدخول)</label><input type="email" id="nEmpEmail" class="ltr" placeholder="employee@example.com"></div>' +
+      '<div class="field"><label for="nEmpPass">كلمة مرور مبدئية (6 حروف على الأقل)</label><input type="text" id="nEmpPass" class="ltr"></div>' +
+      '<div class="row-3">' +
+        '<div class="field"><label for="nBalAnnual">رصيد سنوية</label><input type="number" id="nBalAnnual" value="21"></div>' +
+        '<div class="field"><label for="nBalSick">رصيد مرضية</label><input type="number" id="nBalSick" value="10"></div>' +
+        '<div class="field"><label for="nBalEmergency">رصيد طارئة</label><input type="number" id="nBalEmergency" value="6"></div>' +
+      '</div>' +
+      '<p class="hint">رصيد "بدون مرتب" و"الرسمية" بيتسجلوا تلقائي وميتحطوش يدوي.</p>' +
+      '<button class="btn btn-block" data-action="emp-add">إضافة الموظف</button>' +
+    '</div>' +
+    '<div id="empList"></div>';
+  drawEmployeeList();
+}
+
+function empRow(e) {
+  const active = e.status === 'Active';
+  const b = e.balances || {};
+  const num = (v) => (v != null ? v : 0);
+  return '<div class="row ' + (active ? '' : 'off') + '">' +
+    '<div class="row-title">' + esc(e.name) + '<span class="badge ' + (active ? 'ok' : 'off') + '">' + (active ? 'نشط' : 'موقوف') + '</span></div>' +
+    '<div class="row-sub">' + esc(e.email || '') + '</div>' +
+    '<div class="row-actions">' +
+      '<button class="btn-s" data-action="emp-edit" data-id="' + esc(e.id) + '">✏️ تعديل</button>' +
+      '<button class="btn-s" data-action="emp-reset" data-id="' + esc(e.id) + '">🔑 باسورد</button>' +
+      '<button class="btn-s warn" data-action="emp-toggle" data-id="' + esc(e.id) + '">' + (active ? '⏸ إيقاف' : '▶ تفعيل') + '</button>' +
+    '</div>' +
+    '<div class="panel" id="empPanel-' + esc(e.id) + '" hidden>' +
+      '<div class="field"><label>الاسم</label><input type="text" data-f="name" value="' + esc(e.name) + '"></div>' +
+      '<div class="row-3">' +
+        '<div class="field"><label>سنوية</label><input type="number" data-f="annual" value="' + esc(num(b.annual)) + '"></div>' +
+        '<div class="field"><label>مرضية</label><input type="number" data-f="sick" value="' + esc(num(b.sick)) + '"></div>' +
+        '<div class="field"><label>طارئة</label><input type="number" data-f="emergency" value="' + esc(num(b.emergency)) + '"></div>' +
+      '</div>' +
+      '<div class="row-2">' +
+        '<div class="field"><label>بدون مرتب (مستخدم)</label><input type="number" data-f="unpaidUsed" value="' + esc(num(b.unpaidUsed)) + '"></div>' +
+        '<div class="field"><label>رسمية</label><input type="number" data-f="official" value="' + esc(num(b.official)) + '"></div>' +
+      '</div>' +
+      '<div class="panel-actions">' +
+        '<button class="btn" data-action="emp-save" data-id="' + esc(e.id) + '">حفظ</button>' +
+        '<button class="btn btn-ghost" data-action="emp-edit" data-id="' + esc(e.id) + '">إلغاء</button>' +
+      '</div>' +
+      '<div class="danger-link">' +
+        '<p class="hint">لو الموظف سابك، الأفضل "إيقاف" عشان سجلاته تفضل محفوظة. المسح النهائي بيمسح كل حضوره وإجازاته.</p>' +
+        '<button class="btn-s bad" data-action="emp-delete" data-id="' + esc(e.id) + '">🗑 مسح نهائي</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function drawEmployeeList() {
+  const box = $('empList');
+  if (!box) return;
+  if (!cur.employees.length) { box.innerHTML = emptyHtml('مفيش موظفين في الشركة دي لسه. دوس "＋ موظف" وضيف أول واحد.'); return; }
+  const q = normalize($('empSearch') ? $('empSearch').value : '').toLowerCase();
+  const list = cur.employees.filter((e) => !q || (String(e.name || '') + ' ' + String(e.email || '')).toLowerCase().includes(q));
+  if (!list.length) { box.innerHTML = emptyHtml('مفيش نتايج للبحث ده'); return; }
+  box.innerHTML = '<div class="count">' + list.length + ' موظف</div>' + list.map(empRow).join('');
+}
+
+async function addEmployee(btn) {
+  const c = currentCompany();
+  const name = normalize($('nEmpName').value);
+  const email = $('nEmpEmail').value.trim();
+  const password = $('nEmpPass').value;
+  const annual = parseFloat($('nBalAnnual').value) || 0;
+  const sick = parseFloat($('nBalSick').value) || 0;
+  const emergency = parseFloat($('nBalEmergency').value) || 0;
+
+  if (!name) return toast('اكتب اسم الموظف', 'error');
+  if (!email || password.length < 6) return toast('الإيميل والباسورد (6 حروف على الأقل) مطلوبين', 'error');
+
+  await withBusy(btn, 'جاري الإضافة...', async () => {
+    try {
+      const uid = await createEmployeeAuthAccount(email, password);
+      await setDoc(doc(db, 'companies', c.id, 'employees', uid), {
+        name, email, status: 'Active',
+        balances: { annual, sick, emergency, unpaidUsed: 0, official: 0 },
+        telegramChatId: ''
+      });
+      await setDoc(doc(db, 'users', uid), { companyId: c.id, employeeId: uid, role: 'employee' });
+      toast('تمت إضافة ' + name, 'success');
+      await renderEmployeesTab(c);
+    } catch (err) {
+      toast(authErrMsg(err, 'حصل خطأ أثناء إضافة الموظف'), 'error');
+    }
+  });
+}
+
+async function saveEmployee(btn, id) {
+  const c = currentCompany();
+  const panel = $('empPanel-' + id);
+  const f = (k) => panel.querySelector('[data-f="' + k + '"]').value;
+  const name = normalize(f('name'));
+  if (!name) return toast('اسم الموظف لازم يكون موجود', 'error');
+  const n = (k) => parseFloat(f(k)) || 0;
+
+  await withBusy(btn, 'جاري الحفظ...', async () => {
+    try {
+      await updateDoc(doc(db, 'companies', c.id, 'employees', id), {
+        name,
+        balances: { annual: n('annual'), sick: n('sick'), emergency: n('emergency'), unpaidUsed: n('unpaidUsed'), official: n('official') }
+      });
+      toast('تم حفظ التعديل', 'success');
+      await renderEmployeesTab(c);
+    } catch (err) {
+      toast(authErrMsg(err, 'حصل خطأ أثناء الحفظ'), 'error');
+    }
+  });
+}
+
+async function toggleEmployee(btn, id) {
+  const c = currentCompany();
+  const e = cur.employees.find((x) => x.id === id);
+  if (!e) return;
+  const makeActive = e.status !== 'Active';
+  if (!makeActive && !confirm('هتوقف "' + e.name + '"؟ مش هيقدر يسجل حضور أو يطلب إجازة لحد ما تفعّله تاني. سجلاته بتفضل محفوظة.')) return;
+
+  await withBusy(btn, '...', async () => {
+    try {
+      await updateDoc(doc(db, 'companies', c.id, 'employees', id), { status: makeActive ? 'Active' : 'Inactive' });
+      toast(makeActive ? 'تم تفعيل ' + e.name : 'تم إيقاف ' + e.name, 'success');
+      await renderEmployeesTab(c);
+    } catch (err) {
+      toast(authErrMsg(err, 'حصل خطأ'), 'error');
+    }
+  });
+}
+
+async function resetPassword(email) {
+  if (!email) return toast('مفيش إيميل مسجل لصاحب الحساب ده', 'error');
+  if (!confirm('هيتبعت رابط إعادة تعيين الباسورد للإيميل:\n' + email + '\nمتأكد؟')) return;
+  try {
+    await sendPasswordResetEmail(auth, email);
+    toast('تم إرسال رابط إعادة تعيين الباسورد', 'success');
+  } catch (err) {
+    toast('حصل خطأ أثناء إرسال الرابط', 'error');
+  }
+}
+
+async function deleteDocsFrom(colOrQuery) {
+  const snap = await getDocs(colOrQuery);
+  for (let i = 0; i < snap.docs.length; i += 20) {
+    await Promise.all(snap.docs.slice(i, i + 20).map((d) => deleteDoc(d.ref)));
+  }
+  return snap.docs.length;
+}
+
+async function hardDeleteEmployee(id) {
+  const c = currentCompany();
+  const e = cur.employees.find((x) => x.id === id);
+  if (!e) return;
+  const ok = await typedConfirm({
+    title: 'مسح موظف نهائياً',
+    message: 'هيتمسح "' + e.name + '" وكل سجلات حضوره وإجازاته، ومينفعش يترجع. حساب دخوله في Authentication بيفضل موجود لكن مش هيقدر يستخدم النظام.',
+    expected: e.name
+  });
+  if (!ok) return;
+  try {
+    toast('جاري المسح...');
+    await deleteDoc(doc(db, 'users', id)).catch(() => {});
+    await deleteDocsFrom(query(collection(db, 'companies', c.id, 'attendance'), where('employeeId', '==', id)));
+    await deleteDocsFrom(query(collection(db, 'companies', c.id, 'leaves'), where('employeeId', '==', id)));
+    await deleteDoc(doc(db, 'companies', c.id, 'employees', id));
+    toast('تم مسح الموظف نهائياً', 'success');
+    await renderEmployeesTab(c);
+  } catch (err) {
+    toast(authErrMsg(err, 'حصل خطأ أثناء المسح'), 'error');
+  }
+}
+
+// ---------------------------------------------------------------
+// تاب الفروع
+// ---------------------------------------------------------------
+async function renderBranchesTab(c) {
+  $('tabBody').innerHTML = loadingHtml();
+  const snap = await getDoc(doc(db, 'companies', c.id));
+  if (!isCurrent(c.id, 'branches')) return;
+  cur.branches = (snap.exists() && snap.data().branches) || [];
+  cur.editingBranch = null;
+
+  $('tabBody').innerHTML =
+    '<p class="hint">الفروع دي بيتقارن بيها موقع الموظف وقت تسجيل الحضور. من غير فروع، الحضور بيتسجل من غير أي تحقق من الموقع.</p>' +
+    '<div class="bar"><button class="btn btn-block" data-action="br-toggle-form">＋ إضافة فرع</button></div>' +
+    '<div class="card" id="brForm" hidden>' +
+      '<h3 id="brFormTitle">فرع جديد</h3>' +
+      '<div class="field"><label for="brName">اسم الفرع</label><input type="text" id="brName" placeholder="مثال: فرع المعادي"></div>' +
+      '<div class="row-2">' +
+        '<div class="field"><label for="brLat">خط العرض (Lat)</label><input type="text" id="brLat" class="ltr" placeholder="30.0131"></div>' +
+        '<div class="field"><label for="brLng">خط الطول (Lng)</label><input type="text" id="brLng" class="ltr" placeholder="31.2089"></div>' +
+      '</div>' +
+      '<div class="field"><label for="brRadius">النطاق (بالمتر)</label><input type="number" id="brRadius" value="150"></div>' +
+      '<button class="btn btn-outline btn-block" data-action="br-loc" style="margin-bottom:10px;">📍 استخدم موقعي الحالي</button>' +
+      '<div class="panel-actions" style="margin-top:0;">' +
+        '<button class="btn" data-action="br-save">حفظ الفرع</button>' +
+        '<button class="btn btn-ghost" data-action="br-cancel">إلغاء</button>' +
+      '</div>' +
+    '</div>' +
+    '<div id="brList"></div>';
+  drawBranches();
+}
+
+function drawBranches() {
+  const box = $('brList');
+  if (!box) return;
+  if (!cur.branches.length) { box.innerHTML = emptyHtml('مفيش فروع للشركة دي لسه'); return; }
+  box.innerHTML = cur.branches.map((b, i) =>
+    '<div class="row">' +
+      '<div class="row-title">📍 ' + esc(b.name) + '</div>' +
+      '<div class="row-sub" style="direction:ltr;text-align:right;">' + esc(b.lat) + ', ' + esc(b.lng) + ' — نطاق ' + esc(b.radiusMeters) + ' متر</div>' +
+      '<div class="row-actions">' +
+        '<button class="btn-s" data-action="br-edit" data-i="' + i + '">✏️ تعديل</button>' +
+        '<button class="btn-s bad" data-action="br-delete" data-i="' + i + '">🗑 حذف</button>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+
+function openBranchForm(index) {
+  cur.editingBranch = index;
+  const b = index != null ? cur.branches[index] : null;
+  $('brForm').hidden = false;
+  $('brFormTitle').textContent = b ? 'تعديل الفرع' : 'فرع جديد';
+  $('brName').value = b ? b.name : '';
+  $('brLat').value = b ? b.lat : '';
+  $('brLng').value = b ? b.lng : '';
+  $('brRadius').value = b ? b.radiusMeters : 150;
+  $('brName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function useMyLocation(btn, latEl, lngEl) {
+  if (!navigator.geolocation) return toast('المتصفح لا يدعم تحديد الموقع', 'error');
+  const original = btn.textContent;
   btn.disabled = true;
-  btn.textContent = 'جاري الحفظ...';
+  btn.textContent = 'جاري تحديد الموقع...';
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      latEl.value = pos.coords.latitude;
+      lngEl.value = pos.coords.longitude;
+      btn.disabled = false; btn.textContent = original;
+      toast('تم تحديد الموقع', 'success');
+    },
+    () => {
+      btn.disabled = false; btn.textContent = original;
+      toast('تعذر تحديد الموقع، تأكد من تفعيل الصلاحية', 'error');
+    },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+  );
+}
 
-  try {
-    await updateDoc(doc(db, 'companies', companyId), { botKey: botKey, telegramChatId: chatId });
-    showToast('تم حفظ إعدادات تليجرام', 'success');
-    await loadCompanies();
-  } catch (err) {
-    showToast('حصل خطأ أثناء الحفظ', 'error');
+function readBranchFields(nameEl, latEl, lngEl, radiusEl) {
+  const name = normalize(nameEl.value);
+  const lat = parseFloat(latEl.value);
+  const lng = parseFloat(lngEl.value);
+  const radiusMeters = parseFloat(radiusEl.value);
+  if (!name) { toast('اكتب اسم الفرع', 'error'); return null; }
+  if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    toast('خط العرض والطول لازم يكونوا أرقام صحيحة', 'error'); return null;
   }
+  if (isNaN(radiusMeters) || radiusMeters <= 0) { toast('النطاق لازم يكون رقم أكبر من صفر', 'error'); return null; }
+  return { name, lat, lng, radiusMeters };
+}
 
-  btn.disabled = false;
-  btn.textContent = 'حفظ إعدادات تليجرام';
-});
+async function saveBranch(btn) {
+  const c = currentCompany();
+  const branch = readBranchFields($('brName'), $('brLat'), $('brLng'), $('brRadius'));
+  if (!branch) return;
+  await withBusy(btn, 'جاري الحفظ...', async () => {
+    try {
+      const snap = await getDoc(doc(db, 'companies', c.id));
+      const current = (snap.exists() && snap.data().branches) || [];
+      const updated = cur.editingBranch != null
+        ? current.map((b, i) => (i === cur.editingBranch ? branch : b))
+        : [...current, branch];
+      await updateCompany(c.id, { branches: updated });
+      toast(cur.editingBranch != null ? 'تم حفظ تعديل الفرع' : 'تمت إضافة الفرع', 'success');
+      await renderBranchesTab(c);
+    } catch (err) {
+      toast(authErrMsg(err, 'حصل خطأ، حاول تاني'), 'error');
+    }
+  });
+}
 
-// بيحول رسائل الخطأ اللي بترجع من الـ Worker لرسائل مفهومة
+async function deleteBranch(index) {
+  const c = currentCompany();
+  const b = cur.branches[index];
+  if (!b || !confirm('متأكد إنك عايز تحذف فرع "' + b.name + '"؟')) return;
+  try {
+    const snap = await getDoc(doc(db, 'companies', c.id));
+    const current = (snap.exists() && snap.data().branches) || [];
+    await updateCompany(c.id, { branches: current.filter((_, i) => i !== index) });
+    toast('تم حذف الفرع', 'success');
+    await renderBranchesTab(c);
+  } catch (err) {
+    toast(authErrMsg(err, 'حصل خطأ أثناء الحذف'), 'error');
+  }
+}
+
+// ---------------------------------------------------------------
+// تاب الأدمنز
+// ---------------------------------------------------------------
+async function renderAdminsTab(c) {
+  $('tabBody').innerHTML = loadingHtml();
+  const snap = await getDocs(collection(db, 'companies', c.id, 'admins'));
+  if (!isCurrent(c.id, 'admins')) return;
+  cur.admins = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+  $('tabBody').innerHTML =
+    '<p class="hint">أدمن الشركة بيشوف موظفينها وحضورهم وأوفر التايم، وبيوافق أو يرفض طلبات الإجازة من صفحة admin.html.</p>' +
+    '<div class="bar"><button class="btn btn-block" data-action="adm-toggle-add">＋ إضافة أدمن</button></div>' +
+    '<div class="card" id="admAddBox" hidden>' +
+      '<h3>أدمن جديد</h3>' +
+      '<div class="field"><label for="nAdmName">اسم الأدمن</label><input type="text" id="nAdmName" placeholder="مثال: سارة محمود"></div>' +
+      '<div class="field"><label for="nAdmEmail">البريد الإلكتروني (لتسجيل الدخول)</label><input type="email" id="nAdmEmail" class="ltr" placeholder="admin@example.com"></div>' +
+      '<div class="field"><label for="nAdmPass">كلمة مرور مبدئية (6 حروف على الأقل)</label><input type="text" id="nAdmPass" class="ltr"></div>' +
+      '<button class="btn btn-block" data-action="adm-add">إضافة الأدمن</button>' +
+    '</div>' +
+    '<div id="admList"></div>';
+  drawAdmins();
+}
+
+function drawAdmins() {
+  const box = $('admList');
+  if (!box) return;
+  if (!cur.admins.length) { box.innerHTML = emptyHtml('مفيش أدمن للشركة دي لسه'); return; }
+  box.innerHTML = cur.admins.map((a) =>
+    '<div class="row">' +
+      '<div class="row-title">' + esc(a.name) + '</div>' +
+      '<div class="row-sub">' + esc(a.email || '') + '</div>' +
+      '<div class="row-actions">' +
+        '<button class="btn-s" data-action="adm-rename" data-id="' + esc(a.id) + '">✏️ الاسم</button>' +
+        '<button class="btn-s" data-action="adm-reset" data-id="' + esc(a.id) + '">🔑 باسورد</button>' +
+        '<button class="btn-s bad" data-action="adm-delete" data-id="' + esc(a.id) + '">🗑 مسح</button>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+
+async function createAdminAccount(companyId, name, email, password) {
+  const uid = await createEmployeeAuthAccount(email, password);
+  await setDoc(doc(db, 'companies', companyId, 'admins', uid), { name, email, createdAt: serverTimestamp() });
+  await setDoc(doc(db, 'users', uid), { companyId, role: 'company_admin' });
+  return uid;
+}
+
+async function addAdmin(btn) {
+  const c = currentCompany();
+  const name = normalize($('nAdmName').value);
+  const email = $('nAdmEmail').value.trim();
+  const password = $('nAdmPass').value;
+  if (!name) return toast('اكتب اسم الأدمن', 'error');
+  if (!email || password.length < 6) return toast('الإيميل والباسورد (6 حروف على الأقل) مطلوبين', 'error');
+
+  await withBusy(btn, 'جاري الإضافة...', async () => {
+    try {
+      await createAdminAccount(c.id, name, email, password);
+      toast('تمت إضافة ' + name, 'success');
+      await renderAdminsTab(c);
+    } catch (err) {
+      toast(authErrMsg(err, 'حصل خطأ أثناء إضافة الأدمن'), 'error');
+    }
+  });
+}
+
+async function renameAdmin(id) {
+  const c = currentCompany();
+  const a = cur.admins.find((x) => x.id === id);
+  if (!a) return;
+  const input = prompt('اكتب الاسم الجديد للأدمن:', a.name);
+  if (input === null) return;
+  const name = normalize(input);
+  if (!name || name === a.name) return;
+  try {
+    await updateDoc(doc(db, 'companies', c.id, 'admins', id), { name });
+    toast('تم تعديل الاسم', 'success');
+    await renderAdminsTab(c);
+  } catch (err) {
+    toast(authErrMsg(err, 'حصل خطأ أثناء التعديل'), 'error');
+  }
+}
+
+async function hardDeleteAdmin(id) {
+  const c = currentCompany();
+  const a = cur.admins.find((x) => x.id === id);
+  if (!a) return;
+  const ok = await typedConfirm({
+    title: 'مسح أدمن',
+    message: 'هيتمسح الأدمن "' + a.name + '" ومش هيقدر يدخل صفحة الأدمن تاني. حساب دخوله في Authentication بيفضل موجود لكن من غير صلاحيات.',
+    expected: a.name
+  });
+  if (!ok) return;
+  try {
+    await deleteDoc(doc(db, 'users', id)).catch(() => {});
+    await deleteDoc(doc(db, 'companies', c.id, 'admins', id));
+    toast('تم مسح الأدمن', 'success');
+    await renderAdminsTab(c);
+  } catch (err) {
+    toast(authErrMsg(err, 'حصل خطأ أثناء المسح'), 'error');
+  }
+}
+
+// ---------------------------------------------------------------
+// تاب الإعدادات
+// ---------------------------------------------------------------
+function renderSettingsTab(c) {
+  const susp = c.status === 'Suspended';
+  $('tabBody').innerHTML =
+    '<div class="card">' +
+      '<h3>📨 إشعارات تليجرام</h3>' +
+      '<p class="hint">كل شركة ليها بوت تليجرام خاص بيها، وإشعارات الحضور والانصراف وطلبات الإجازة بتوصل لمدير الشركة على رقم الشات اللي تكتبه هنا.</p>' +
+      '<div class="field"><label for="tgBotKey">اسم البوت (إنجليزي صغير، من غير مسافات)</label>' +
+        '<input type="text" id="tgBotKey" class="ltr" placeholder="مثال: xceed" value="' + esc(c.botKey || '') + '"></div>' +
+      '<p class="hint">لازم يكون في Cloudflare سر (Secret) اسمه <code class="secret" id="tgSecret"></code> وقيمته توكن البوت من BotFather.</p>' +
+      '<div class="field"><label for="tgChatId">رقم الشات (Chat ID) لمدير الشركة</label>' +
+        '<input type="text" id="tgChatId" class="ltr" inputmode="numeric" placeholder="مثال: 7321301285" value="' + esc(c.telegramChatId || '') + '"></div>' +
+      '<div class="panel-actions" style="margin-top:0;">' +
+        '<button class="btn" data-action="tg-save">حفظ</button>' +
+        '<button class="btn btn-outline" data-action="tg-test">📨 رسالة تجربة</button>' +
+      '</div>' +
+      '<p class="hint" style="margin-top:10px;">رسالة التجربة بتستخدم القيم المحفوظة، فاحفظ الأول وبعدين جرّب. ولازم مدير الشركة يكون فتح البوت وداس Start.</p>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<h3>⏱ قواعد الشغل</h3>' +
+      '<div class="field"><label for="ruleDaily">ساعات الشغل اليومية القياسية</label>' +
+        '<input type="number" id="ruleDaily" min="1" max="24" step="0.5" value="' + esc(Number(c.dailyHours) > 0 ? c.dailyHours : 8) + '"></div>' +
+      '<p class="hint">أي وقت شغل بعد الساعات دي بيتحسب أوفر تايم عند تسجيل الانصراف.</p>' +
+      '<button class="btn btn-block" data-action="rules-save">حفظ القواعد</button>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<h3>🏢 بيانات الشركة</h3>' +
+      '<div class="field"><label for="coName">اسم الشركة</label><input type="text" id="coName" value="' + esc(c.name) + '"></div>' +
+      '<button class="btn btn-block" data-action="co-rename">حفظ الاسم</button>' +
+    '</div>' +
+
+    '<div class="card danger">' +
+      '<h3>⚠️ منطقة الخطر</h3>' +
+      '<p class="hint">' + (susp
+        ? 'الشركة موقوفة حالياً: موظفينها مش بيقدروا يسجلوا حضور أو يطلبوا إجازات. كل بياناتها محفوظة.'
+        : 'إيقاف الشركة بيمنع موظفينها من تسجيل الحضور وطلب الإجازات لحد ما تفعّلها، وكل بياناتها بتفضل محفوظة.') + '</p>' +
+      '<button class="btn btn-block ' + (susp ? '' : 'btn-danger-outline') + '" data-action="co-suspend">' + (susp ? '▶ تفعيل الشركة' : '⏸ إيقاف الشركة') + '</button>' +
+      '<div class="danger-link">' +
+        '<p class="hint">المسح النهائي بيمسح الشركة وموظفيها وأدمنزها وكل الحضور والإجازات، ومينفعش يترجع. استخدمه بس لو متأكد.</p>' +
+        '<button class="btn-s bad" data-action="co-delete">🗑 مسح الشركة نهائياً</button>' +
+      '</div>' +
+    '</div>';
+  updateSecretPreview();
+}
+
+function updateSecretPreview() {
+  const el = $('tgSecret');
+  if (!el) return;
+  el.textContent = 'BOT_TOKEN_' + normalize($('tgBotKey').value).toUpperCase();
+}
+
+async function saveTelegram(btn) {
+  const c = currentCompany();
+  const botKey = normalize($('tgBotKey').value).toLowerCase();
+  const chatId = normalize($('tgChatId').value);
+  if (!/^[a-z0-9_]{2,30}$/.test(botKey)) return toast('اسم البوت لازم يكون إنجليزي صغير وأرقام و _ فقط (من 2 لـ 30 حرف)', 'error');
+  if (!/^-?\d{5,20}$/.test(chatId)) return toast('رقم الشات لازم يكون أرقام فقط', 'error');
+  await withBusy(btn, 'جاري الحفظ...', async () => {
+    try {
+      await updateCompany(c.id, { botKey, telegramChatId: chatId });
+      toast('تم حفظ إعدادات تليجرام', 'success');
+    } catch (err) {
+      toast(authErrMsg(err, 'حصل خطأ أثناء الحفظ'), 'error');
+    }
+  });
+}
+
 function friendlyWorkerError(errorText, status) {
   const text = String(errorText || '');
   if (text.startsWith('botKey is not set')) return 'اسم البوت مش متسجل للشركة دي، احفظه الأول';
@@ -590,549 +956,291 @@ function friendlyWorkerError(errorText, status) {
   return text ? 'خطأ من الـ Worker: ' + text : 'تعذر إرسال الرسالة (' + status + ')';
 }
 
-document.getElementById('btnTestTelegram').addEventListener('click', async () => {
-  const companyId = document.getElementById('tgCompanySelect').value;
-  if (!companyId) { showToast('اختار شركة الأول', 'error'); return; }
+async function testTelegram(btn) {
+  const c = currentCompany();
+  await withBusy(btn, 'جاري الإرسال...', async () => {
+    try {
+      const token = await auth.currentUser.getIdToken();
+      const res = await fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ type: 'test', companyId: c.id })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) toast('تم إرسال رسالة التجربة، شوف تليجرام', 'success');
+      else toast(friendlyWorkerError(data.error, res.status), 'error');
+    } catch (err) {
+      toast('تعذر الوصول للـ Worker، اتأكد من الإنترنت', 'error');
+    }
+  });
+}
 
-  const btn = document.getElementById('btnTestTelegram');
-  btn.disabled = true;
-  btn.textContent = 'جاري الإرسال...';
+async function saveRules(btn) {
+  const c = currentCompany();
+  const hours = parseFloat($('ruleDaily').value);
+  if (isNaN(hours) || hours < 1 || hours > 24) return toast('ساعات الشغل لازم تكون بين 1 و 24', 'error');
+  await withBusy(btn, 'جاري الحفظ...', async () => {
+    try {
+      await updateCompany(c.id, { dailyHours: hours });
+      toast('تم حفظ قواعد الشغل', 'success');
+    } catch (err) {
+      toast(authErrMsg(err, 'حصل خطأ أثناء الحفظ'), 'error');
+    }
+  });
+}
 
+async function renameCompany(btn) {
+  const c = currentCompany();
+  const name = normalize($('coName').value);
+  if (!name) return toast('اكتب اسم الشركة', 'error');
+  if (name === c.name) return;
+  await withBusy(btn, 'جاري الحفظ...', async () => {
+    try {
+      await updateCompany(c.id, { name });
+      toast('تم تعديل اسم الشركة', 'success');
+      refreshCompanyView();
+    } catch (err) {
+      toast(authErrMsg(err, 'حصل خطأ أثناء التعديل'), 'error');
+    }
+  });
+}
+
+async function toggleCompany(btn) {
+  const c = currentCompany();
+  const suspending = c.status !== 'Suspended';
+  if (suspending && !confirm('هتوقف شركة "' + c.name + '"؟ موظفينها مش هيقدروا يسجلوا حضور أو يطلبوا إجازات لحد ما تفعّلها تاني. كل بياناتها بتفضل محفوظة.')) return;
+  await withBusy(btn, '...', async () => {
+    try {
+      await updateCompany(c.id, { status: suspending ? 'Suspended' : 'Active' });
+      toast(suspending ? 'تم إيقاف الشركة' : 'تم تفعيل الشركة', 'success');
+      refreshCompanyView();
+    } catch (err) {
+      toast(authErrMsg(err, 'حصل خطأ'), 'error');
+    }
+  });
+}
+
+async function hardDeleteCompany() {
+  const c = currentCompany();
+  const ok = await typedConfirm({
+    title: 'مسح شركة نهائياً',
+    message: 'هتتمسح شركة "' + c.name + '" وموظفينها وأدمنزها وكل الحضور والإجازات، ومينفعش يترجع. حسابات الدخول بتفضل في Authentication لكن من غير صلاحيات.',
+    expected: c.name
+  });
+  if (!ok) return;
   try {
-    const token = await auth.currentUser.getIdToken();
-    const res = await fetch(WORKER_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
-      body: JSON.stringify({ type: 'test', companyId: companyId })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data.success) {
-      showToast('تم إرسال رسالة التجربة، شوف تليجرام', 'success');
+    toast('جاري المسح، استنى لحظة...');
+    const base = ['companies', c.id];
+    const empSnap = await getDocs(collection(db, ...base, 'employees'));
+    for (const d of empSnap.docs) await deleteDoc(doc(db, 'users', d.id)).catch(() => {});
+    const admSnap = await getDocs(collection(db, ...base, 'admins'));
+    for (const d of admSnap.docs) await deleteDoc(doc(db, 'users', d.id)).catch(() => {});
+    await deleteDocsFrom(collection(db, ...base, 'attendance'));
+    await deleteDocsFrom(collection(db, ...base, 'leaves'));
+    await deleteDocsFrom(collection(db, ...base, 'employees'));
+    await deleteDocsFrom(collection(db, ...base, 'admins'));
+    await deleteDoc(doc(db, 'companies', c.id));
+    companies = companies.filter((x) => x.id !== c.id);
+    toast('تم مسح الشركة نهائياً', 'success');
+    go('#');
+  } catch (err) {
+    toast(authErrMsg(err, 'حصل خطأ أثناء المسح'), 'error');
+  }
+}
+
+// ======================== معالج إضافة شركة (3 خطوات) ========================
+function captureWizardStep() {
+  if (wiz.step === 1 && $('wName')) wiz.name = normalize($('wName').value);
+  if (wiz.step === 2 && $('wBrName')) {
+    wiz.draftBranch = { name: $('wBrName').value, lat: $('wBrLat').value, lng: $('wBrLng').value, radius: $('wBrRadius').value };
+  }
+  if (wiz.step === 3 && $('wAdmName')) {
+    wiz.draftAdmin = { name: $('wAdmName').value, email: $('wAdmEmail').value, pass: $('wAdmPass').value };
+  }
+}
+
+function renderWizard() {
+  const labels = ['اسم الشركة', 'الفرع', 'الأدمن'];
+  const dots = labels.map((l, i) =>
+    '<div class="step ' + (i + 1 === wiz.step ? 'on' : '') + ' ' + (i + 1 < wiz.step ? 'done' : '') + '"><span>' + (i + 1) + '</span>' + l + '</div>'
+  ).join('');
+
+  let body = '';
+  if (wiz.step === 1) {
+    body =
+      '<div class="field"><label for="wName">اسم الشركة</label><input type="text" id="wName" placeholder="مثال: شركة النور للتجارة" value="' + esc(wiz.name) + '"></div>' +
+      '<div class="wiz-actions"><button class="btn" data-action="wiz-next">التالي ←</button></div>';
+  } else if (wiz.step === 2) {
+    const d = wiz.draftBranch || { name: '', lat: '', lng: '', radius: 150 };
+    body =
+      '<p class="hint">الفرع ده بيتقارن بيه موقع الموظف وقت الحضور. تقدر تخطي الخطوة دي وتضيف الفروع بعدين.</p>' +
+      '<div class="field"><label for="wBrName">اسم الفرع</label><input type="text" id="wBrName" placeholder="مثال: الفرع الرئيسي" value="' + esc(d.name) + '"></div>' +
+      '<div class="row-2">' +
+        '<div class="field"><label for="wBrLat">خط العرض (Lat)</label><input type="text" id="wBrLat" class="ltr" value="' + esc(d.lat) + '"></div>' +
+        '<div class="field"><label for="wBrLng">خط الطول (Lng)</label><input type="text" id="wBrLng" class="ltr" value="' + esc(d.lng) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label for="wBrRadius">النطاق (بالمتر)</label><input type="number" id="wBrRadius" value="' + esc(d.radius || 150) + '"></div>' +
+      '<button class="btn btn-outline btn-block" data-action="wiz-loc" style="margin-bottom:10px;">📍 استخدم موقعي الحالي</button>' +
+      '<div class="wiz-actions">' +
+        '<button class="btn btn-ghost" data-action="wiz-back">→ السابق</button>' +
+        '<button class="btn btn-ghost" data-action="wiz-skip">تخطي</button>' +
+        '<button class="btn" data-action="wiz-next">التالي ←</button>' +
+      '</div>';
+  } else {
+    const d = wiz.draftAdmin || { name: '', email: '', pass: '' };
+    body =
+      '<p class="hint">أدمن الشركة هو اللي هيدير موظفينه ويوافق على الإجازات. تقدر تخطي الخطوة دي وتضيفه بعدين من تاب "الأدمنز".</p>' +
+      '<div class="field"><label for="wAdmName">اسم الأدمن</label><input type="text" id="wAdmName" value="' + esc(d.name) + '"></div>' +
+      '<div class="field"><label for="wAdmEmail">البريد الإلكتروني (لتسجيل الدخول)</label><input type="email" id="wAdmEmail" class="ltr" value="' + esc(d.email) + '"></div>' +
+      '<div class="field"><label for="wAdmPass">كلمة مرور مبدئية (6 حروف على الأقل)</label><input type="text" id="wAdmPass" class="ltr" value="' + esc(d.pass) + '"></div>' +
+      '<div class="wiz-actions">' +
+        '<button class="btn btn-ghost" data-action="wiz-back">→ السابق</button>' +
+        '<button class="btn btn-outline" data-action="wiz-finish-noadmin">إنشاء من غير أدمن</button>' +
+        '<button class="btn" data-action="wiz-finish">إنشاء الشركة ✓</button>' +
+      '</div>';
+  }
+
+  $('view').innerHTML =
+    '<div class="crumb"><button class="btn-s" data-action="wiz-cancel">✕ إلغاء</button></div>' +
+    '<h2>شركة جديدة</h2>' +
+    '<div class="steps">' + dots + '</div>' +
+    '<div class="card">' + body + '</div>';
+}
+
+function wizNext() {
+  captureWizardStep();
+  if (wiz.step === 1) {
+    if (!wiz.name) return toast('اكتب اسم الشركة الأول', 'error');
+    wiz.step = 2;
+  } else if (wiz.step === 2) {
+    const branch = readBranchFields($('wBrName'), $('wBrLat'), $('wBrLng'), $('wBrRadius'));
+    if (!branch) return;
+    wiz.branch = branch;
+    wiz.step = 3;
+  }
+  renderWizard();
+}
+
+function wizBack() {
+  captureWizardStep();
+  wiz.step = Math.max(1, wiz.step - 1);
+  renderWizard();
+}
+
+function wizSkip() {
+  wiz.branch = null;
+  wiz.draftBranch = null;
+  wiz.step = 3;
+  renderWizard();
+}
+
+async function wizFinish(btn, withAdmin) {
+  captureWizardStep();
+  let admin = null;
+  if (withAdmin) {
+    const d = wiz.draftAdmin || {};
+    const name = normalize(d.name);
+    const email = String(d.email || '').trim();
+    if (!name) return toast('اكتب اسم الأدمن', 'error');
+    if (!email || String(d.pass || '').length < 6) return toast('الإيميل والباسورد (6 حروف على الأقل) مطلوبين', 'error');
+    admin = { name, email, pass: d.pass };
+  }
+
+  await withBusy(btn, 'جاري الإنشاء...', async () => {
+    let companyId;
+    try {
+      const ref = doc(collection(db, 'companies'));
+      companyId = ref.id;
+      await setDoc(ref, {
+        name: wiz.name,
+        branches: wiz.branch ? [wiz.branch] : [],
+        leaveTypes: LEAVE_TYPES,
+        botKey: '',
+        telegramChatId: '',
+        status: 'Active',
+        dailyHours: 8,
+        createdAt: serverTimestamp()
+      });
+    } catch (err) {
+      toast(authErrMsg(err, 'حصل خطأ أثناء إنشاء الشركة'), 'error');
+      return;
+    }
+
+    let adminError = '';
+    if (admin) {
+      try { await createAdminAccount(companyId, admin.name, admin.email, admin.pass); }
+      catch (err) { adminError = authErrMsg(err, 'حصل خطأ أثناء إضافة الأدمن'); }
+    }
+
+    wiz = freshWiz();
+    if (adminError) {
+      toast('الشركة اتعملت لكن الأدمن فشل: ' + adminError + ' — ضيفه من تاب الأدمنز', 'error');
+      go('#c/' + companyId + '/admins');
     } else {
-      showToast(friendlyWorkerError(data.error, res.status), 'error');
+      toast('تم إنشاء الشركة. فعّل تليجرام من الإعدادات', 'success');
+      go('#c/' + companyId + '/settings');
+    }
+  });
+}
+
+// ======================== الأحداث (توزيع الضغطات) ========================
+$('view').addEventListener('input', (e) => {
+  if (e.target.id === 'empSearch') drawEmployeeList();
+  if (e.target.id === 'tgBotKey') updateSecretPreview();
+});
+
+$('view').addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const id = el.dataset.id;
+  try {
+    switch (el.dataset.action) {
+      case 'go-home': return go('#');
+      case 'open-company': return go('#c/' + id);
+      case 'new-company': wiz = freshWiz(); return go('#new');
+      case 'tab': return go('#c/' + cur.id + '/' + el.dataset.tab);
+
+      case 'emp-toggle-add': { const b = $('empAddBox'); b.hidden = !b.hidden; if (!b.hidden) $('nEmpName').focus(); return; }
+      case 'emp-add': return addEmployee(el);
+      case 'emp-edit': { const p = $('empPanel-' + id); p.hidden = !p.hidden; return; }
+      case 'emp-save': return saveEmployee(el, id);
+      case 'emp-toggle': return toggleEmployee(el, id);
+      case 'emp-reset': return resetPassword((cur.employees.find((x) => x.id === id) || {}).email);
+      case 'emp-delete': return hardDeleteEmployee(id);
+
+      case 'br-toggle-form': return openBranchForm(null);
+      case 'br-loc': return useMyLocation(el, $('brLat'), $('brLng'));
+      case 'br-save': return saveBranch(el);
+      case 'br-cancel': $('brForm').hidden = true; cur.editingBranch = null; return;
+      case 'br-edit': return openBranchForm(parseInt(el.dataset.i, 10));
+      case 'br-delete': return deleteBranch(parseInt(el.dataset.i, 10));
+
+      case 'adm-toggle-add': { const b = $('admAddBox'); b.hidden = !b.hidden; if (!b.hidden) $('nAdmName').focus(); return; }
+      case 'adm-add': return addAdmin(el);
+      case 'adm-rename': return renameAdmin(id);
+      case 'adm-reset': return resetPassword((cur.admins.find((x) => x.id === id) || {}).email);
+      case 'adm-delete': return hardDeleteAdmin(id);
+
+      case 'tg-save': return saveTelegram(el);
+      case 'tg-test': return testTelegram(el);
+      case 'rules-save': return saveRules(el);
+      case 'co-rename': return renameCompany(el);
+      case 'co-suspend': return toggleCompany(el);
+      case 'co-delete': return hardDeleteCompany();
+
+      case 'wiz-next': return wizNext();
+      case 'wiz-back': return wizBack();
+      case 'wiz-skip': return wizSkip();
+      case 'wiz-loc': return useMyLocation(el, $('wBrLat'), $('wBrLng'));
+      case 'wiz-finish': return wizFinish(el, true);
+      case 'wiz-finish-noadmin': return wizFinish(el, false);
+      case 'wiz-cancel': wiz = freshWiz(); return go('#');
     }
   } catch (err) {
-    showToast('تعذر الوصول للـ Worker، اتأكد من الإنترنت', 'error');
+    console.error(err);
+    toast('حصل خطأ غير متوقع', 'error');
   }
-
-  btn.disabled = false;
-  btn.textContent = '📨 ابعت رسالة تجربة';
 });
-
-document.getElementById('empCompanySelect').addEventListener('change', (e) => {
-  loadEmployees(e.target.value);
-});
-
-// ===== إضافة موظف =====
-document.getElementById('btnAddEmployee').addEventListener('click', async () => {
-  const companyId = document.getElementById('empCompanySelect').value;
-  const name = document.getElementById('empName').value.trim();
-  const email = document.getElementById('empEmail').value.trim();
-  const password = document.getElementById('empPassword').value;
-  const balAnnual = parseFloat(document.getElementById('balAnnual').value) || 0;
-  const balSick = parseFloat(document.getElementById('balSick').value) || 0;
-  const balEmergency = parseFloat(document.getElementById('balEmergency').value) || 0;
-
-  if (!companyId) { showToast('اختار شركة الأول', 'error'); return; }
-  if (!name) { showToast('اكتب اسم الموظف', 'error'); return; }
-  if (!email || !password || password.length < 6) {
-    showToast('البريد الإلكتروني والباسورد (6 حروف على الأقل) مطلوبين', 'error');
-    return;
-  }
-
-  const btn = document.getElementById('btnAddEmployee');
-  btn.disabled = true;
-  btn.textContent = 'جاري الإضافة...';
-
-  try {
-    const newUid = await createEmployeeAuthAccount(email, password);
-
-    await setDoc(doc(db, 'companies', companyId, 'employees', newUid), {
-      name: name,
-      email: email,
-      status: 'Active',
-      balances: {
-        annual: balAnnual,
-        sick: balSick,
-        emergency: balEmergency,
-        unpaidUsed: 0,
-        official: 0
-      },
-      telegramChatId: ''
-    });
-
-    await setDoc(doc(db, 'users', newUid), {
-      companyId: companyId,
-      employeeId: newUid,
-      role: 'employee'
-    });
-
-    document.getElementById('empName').value = '';
-    document.getElementById('empEmail').value = '';
-    document.getElementById('empPassword').value = '';
-    showToast('تمت إضافة الموظف بنجاح', 'success');
-    await loadEmployees(companyId);
-  } catch (err) {
-    let msg = 'حصل خطأ أثناء إضافة الموظف';
-    if (err.code === 'auth/email-already-in-use') msg = 'البريد الإلكتروني ده مستخدم بالفعل';
-    if (err.code === 'auth/invalid-email') msg = 'البريد الإلكتروني مش صحيح';
-    if (err.code === 'auth/weak-password') msg = 'كلمة المرور ضعيفة، لازم 6 حروف على الأقل';
-    showToast(msg, 'error');
-  }
-
-  btn.disabled = false;
-  btn.textContent = 'إضافة الموظف';
-});
-
-// ===== عرض موظفي شركة معينة =====
-async function loadEmployees(companyId) {
-  const listEl = document.getElementById('employeesList');
-  if (!companyId) {
-    listEl.innerHTML = '<div class="empty-state">اختر شركة من فوق الأول</div>';
-    return;
-  }
-
-  listEl.innerHTML = '<div class="empty-state">جاري التحميل...</div>';
-  try {
-    const snap = await getDocs(collection(db, 'companies', companyId, 'employees'));
-    if (snap.empty) {
-      listEl.innerHTML = '<div class="empty-state">مفيش موظفين في الشركة دي لسه</div>';
-      return;
-    }
-    let html = '';
-    snap.forEach((docSnap) => {
-      const data = docSnap.data();
-      const bal = data.balances || {};
-      html += `<div class="employee-item">
-        <div>
-          <div class="name">${escapeHtml(data.name)}</div>
-          <div class="sub">${data.status === 'Active' ? 'نشط' : 'غير نشط'}${data.email ? ' — ' + escapeHtml(data.email) : ''}</div>
-        </div>
-        <div class="item-actions">
-          <button class="btn-small" data-toggle-edit="${docSnap.id}">✏️ تعديل</button>
-          <button class="btn-small" data-reset-pw="${docSnap.id}" data-emp-email="${escapeHtml(data.email || '')}">🔑 باسورد</button>
-          <button class="btn-delete" data-emp-id="${docSnap.id}" data-emp-name="${escapeHtml(data.name)}" data-company-id="${companyId}">حذف</button>
-        </div>
-        <div class="edit-panel" id="editPanel-${docSnap.id}">
-          <div class="field"><label>الاسم</label><input type="text" class="edit-name" value="${escapeHtml(data.name)}"></div>
-          <div class="field">
-            <label>الحالة</label>
-            <select class="edit-status">
-              <option value="Active" ${data.status === 'Active' ? 'selected' : ''}>نشط</option>
-              <option value="Inactive" ${data.status !== 'Active' ? 'selected' : ''}>غير نشط</option>
-            </select>
-          </div>
-          <div class="row-2">
-            <div class="field"><label>سنوية</label><input type="number" class="edit-annual" value="${bal.annual != null ? bal.annual : 0}"></div>
-            <div class="field"><label>مرضية</label><input type="number" class="edit-sick" value="${bal.sick != null ? bal.sick : 0}"></div>
-          </div>
-          <div class="row-2">
-            <div class="field"><label>طارئة</label><input type="number" class="edit-emergency" value="${bal.emergency != null ? bal.emergency : 0}"></div>
-            <div class="field"><label>بدون مرتب (مستخدم)</label><input type="number" class="edit-unpaid" value="${bal.unpaidUsed != null ? bal.unpaidUsed : 0}"></div>
-          </div>
-          <div class="field"><label>رسمية</label><input type="number" class="edit-official" value="${bal.official != null ? bal.official : 0}"></div>
-          <div class="edit-panel-actions">
-            <button class="btn-save" data-save-emp="${docSnap.id}" data-company-id="${companyId}">حفظ</button>
-            <button class="btn-cancel" data-cancel-edit="${docSnap.id}">إلغاء</button>
-          </div>
-        </div>
-      </div>`;
-    });
-    listEl.innerHTML = html;
-
-    listEl.querySelectorAll('.btn-delete').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        deleteEmployee(btn.dataset.companyId, btn.dataset.empId, btn.dataset.empName);
-      });
-    });
-    listEl.querySelectorAll('[data-toggle-edit]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById('editPanel-' + btn.dataset.toggleEdit).classList.toggle('open');
-      });
-    });
-    listEl.querySelectorAll('[data-cancel-edit]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById('editPanel-' + btn.dataset.cancelEdit).classList.remove('open');
-      });
-    });
-    listEl.querySelectorAll('[data-reset-pw]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        sendResetPasswordLink(btn.dataset.empEmail);
-      });
-    });
-    listEl.querySelectorAll('[data-save-emp]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        saveEmployeeEdit(btn.dataset.companyId, btn.dataset.saveEmp);
-      });
-    });
-  } catch (err) {
-    listEl.innerHTML = '<div class="empty-state">تعذر تحميل قائمة الموظفين</div>';
-  }
-}
-
-// ===== حفظ تعديل موظف =====
-async function saveEmployeeEdit(companyId, empId) {
-  const panel = document.getElementById('editPanel-' + empId);
-  const name = panel.querySelector('.edit-name').value.trim();
-  const status = panel.querySelector('.edit-status').value;
-  const annual = parseFloat(panel.querySelector('.edit-annual').value) || 0;
-  const sick = parseFloat(panel.querySelector('.edit-sick').value) || 0;
-  const emergency = parseFloat(panel.querySelector('.edit-emergency').value) || 0;
-  const unpaidUsed = parseFloat(panel.querySelector('.edit-unpaid').value) || 0;
-  const official = parseFloat(panel.querySelector('.edit-official').value) || 0;
-
-  if (!name) { showToast('اسم الموظف لازم يكون موجود', 'error'); return; }
-
-  const btn = panel.querySelector('[data-save-emp]');
-  btn.disabled = true;
-  btn.textContent = 'جاري الحفظ...';
-
-  try {
-    await updateDoc(doc(db, 'companies', companyId, 'employees', empId), {
-      name: name,
-      status: status,
-      balances: { annual, sick, emergency, unpaidUsed, official }
-    });
-    showToast('تم حفظ التعديل', 'success');
-    await loadEmployees(companyId);
-  } catch (err) {
-    showToast('حصل خطأ أثناء الحفظ', 'error');
-    btn.disabled = false;
-    btn.textContent = 'حفظ';
-  }
-}
-
-// ===== إرسال رابط إعادة تعيين الباسورد =====
-async function sendResetPasswordLink(email) {
-  if (!email) {
-    showToast('مفيش إيميل مسجل لصاحب الحساب ده، مينفعش نبعتله رابط', 'error');
-    return;
-  }
-  const sure = confirm('هيتبعت رابط إعادة تعيين الباسورد للإيميل:\n' + email + '\nمتأكد؟');
-  if (!sure) return;
-
-  try {
-    await sendPasswordResetEmail(auth, email);
-    showToast('تم إرسال رابط إعادة تعيين الباسورد', 'success');
-  } catch (err) {
-    showToast('حصل خطأ أثناء إرسال الرابط', 'error');
-  }
-}
-
-// ===== مسح موظف واحد =====
-async function deleteEmployee(companyId, empId, empName) {
-  const sure = confirm('متأكد إنك عايز تمسح الموظف "' + empName + '"؟ حساب دخوله في Authentication هيفضل موجود ولازم تمسحه يدوي لو عايز.');
-  if (!sure) return;
-
-  try {
-    await deleteDoc(doc(db, 'companies', companyId, 'employees', empId));
-    await deleteDoc(doc(db, 'users', empId)).catch(() => {});
-    showToast('تم مسح الموظف بنجاح', 'success');
-    await loadEmployees(companyId);
-  } catch (err) {
-    showToast('حصل خطأ أثناء المسح', 'error');
-  }
-}
-
-// ===== إضافة أدمن شركة =====
-document.getElementById('adminCompanySelect').addEventListener('change', (e) => {
-  loadAdmins(e.target.value);
-});
-
-document.getElementById('btnAddAdmin').addEventListener('click', async () => {
-  const companyId = document.getElementById('adminCompanySelect').value;
-  const name = document.getElementById('adminName').value.trim();
-  const email = document.getElementById('adminEmail').value.trim();
-  const password = document.getElementById('adminPassword').value;
-
-  if (!companyId) { showToast('اختار شركة الأول', 'error'); return; }
-  if (!name) { showToast('اكتب اسم الأدمن', 'error'); return; }
-  if (!email || !password || password.length < 6) {
-    showToast('البريد الإلكتروني والباسورد (6 حروف على الأقل) مطلوبين', 'error');
-    return;
-  }
-
-  const btn = document.getElementById('btnAddAdmin');
-  btn.disabled = true;
-  btn.textContent = 'جاري الإضافة...';
-
-  try {
-    const newUid = await createEmployeeAuthAccount(email, password);
-
-    await setDoc(doc(db, 'companies', companyId, 'admins', newUid), {
-      name: name,
-      email: email,
-      createdAt: serverTimestamp()
-    });
-
-    await setDoc(doc(db, 'users', newUid), {
-      companyId: companyId,
-      role: 'company_admin'
-    });
-
-    document.getElementById('adminName').value = '';
-    document.getElementById('adminEmail').value = '';
-    document.getElementById('adminPassword').value = '';
-    showToast('تمت إضافة الأدمن بنجاح', 'success');
-    await loadAdmins(companyId);
-  } catch (err) {
-    let msg = 'حصل خطأ أثناء إضافة الأدمن';
-    if (err.code === 'auth/email-already-in-use') msg = 'البريد الإلكتروني ده مستخدم بالفعل';
-    if (err.code === 'auth/invalid-email') msg = 'البريد الإلكتروني مش صحيح';
-    if (err.code === 'auth/weak-password') msg = 'كلمة المرور ضعيفة، لازم 6 حروف على الأقل';
-    showToast(msg, 'error');
-  }
-
-  btn.disabled = false;
-  btn.textContent = 'إضافة الأدمن';
-});
-
-// ===== عرض أدمنية شركة معينة =====
-async function loadAdmins(companyId) {
-  const listEl = document.getElementById('adminsList');
-  if (!companyId) {
-    listEl.innerHTML = '<div class="empty-state">اختر شركة من فوق الأول</div>';
-    return;
-  }
-
-  listEl.innerHTML = '<div class="empty-state">جاري التحميل...</div>';
-  try {
-    const snap = await getDocs(collection(db, 'companies', companyId, 'admins'));
-    if (snap.empty) {
-      listEl.innerHTML = '<div class="empty-state">مفيش أدمن للشركة دي لسه</div>';
-      return;
-    }
-    let html = '';
-    snap.forEach((docSnap) => {
-      const data = docSnap.data();
-      html += `<div class="employee-item">
-        <div>
-          <div class="name">${escapeHtml(data.name)}</div>
-          <div class="sub">${escapeHtml(data.email || '')}</div>
-        </div>
-        <div class="item-actions">
-          <button class="btn-small" data-rename-admin-id="${docSnap.id}" data-admin-name="${escapeHtml(data.name)}" data-company-id="${companyId}">✏️ تعديل الاسم</button>
-          <button class="btn-small" data-reset-pw="${docSnap.id}" data-emp-email="${escapeHtml(data.email || '')}">🔑 باسورد</button>
-          <button class="btn-delete" data-admin-id="${docSnap.id}" data-admin-name="${escapeHtml(data.name)}" data-company-id="${companyId}">حذف</button>
-        </div>
-      </div>`;
-    });
-    listEl.innerHTML = html;
-
-    listEl.querySelectorAll('.btn-delete').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        deleteAdmin(btn.dataset.companyId, btn.dataset.adminId, btn.dataset.adminName);
-      });
-    });
-    listEl.querySelectorAll('[data-rename-admin-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        renameAdmin(btn.dataset.companyId, btn.dataset.renameAdminId, btn.dataset.adminName);
-      });
-    });
-    listEl.querySelectorAll('[data-reset-pw]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        sendResetPasswordLink(btn.dataset.empEmail);
-      });
-    });
-  } catch (err) {
-    listEl.innerHTML = '<div class="empty-state">تعذر تحميل قائمة الأدمنية</div>';
-  }
-}
-
-// ===== تعديل اسم أدمن =====
-async function renameAdmin(companyId, adminId, currentName) {
-  const newName = prompt('اكتب الاسم الجديد للأدمن:', currentName);
-  if (newName === null) return;
-  const trimmed = newName.trim();
-  if (!trimmed || trimmed === currentName) return;
-
-  try {
-    await updateDoc(doc(db, 'companies', companyId, 'admins', adminId), { name: trimmed });
-    showToast('تم تعديل الاسم', 'success');
-    await loadAdmins(companyId);
-  } catch (err) {
-    showToast('حصل خطأ أثناء التعديل', 'error');
-  }
-}
-
-// ===== مسح أدمن واحد =====
-async function deleteAdmin(companyId, adminId, adminName) {
-  const sure = confirm('متأكد إنك عايز تمسح الأدمن "' + adminName + '"؟ حساب دخوله في Authentication هيفضل موجود ولازم تمسحه يدوي لو عايز.');
-  if (!sure) return;
-
-  try {
-    await deleteDoc(doc(db, 'companies', companyId, 'admins', adminId));
-    await deleteDoc(doc(db, 'users', adminId)).catch(() => {});
-    showToast('تم مسح الأدمن بنجاح', 'success');
-    await loadAdmins(companyId);
-  } catch (err) {
-    showToast('حصل خطأ أثناء المسح', 'error');
-  }
-}
-
-// ===== استخدام الموقع الحالي =====
-document.getElementById('btnUseMyLocation').addEventListener('click', () => {
-  const btn = document.getElementById('btnUseMyLocation');
-  if (!navigator.geolocation) { showToast('المتصفح لا يدعم تحديد الموقع', 'error'); return; }
-
-  btn.disabled = true;
-  btn.textContent = 'جاري تحديد الموقع...';
-
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      document.getElementById('branchLat').value = pos.coords.latitude;
-      document.getElementById('branchLng').value = pos.coords.longitude;
-      btn.disabled = false;
-      btn.textContent = '📍 استخدم موقعي الحالي';
-      showToast('تم تحديد الموقع', 'success');
-    },
-    (err) => {
-      btn.disabled = false;
-      btn.textContent = '📍 استخدم موقعي الحالي';
-      showToast('تعذر تحديد الموقع، تأكد من تفعيل الصلاحية', 'error');
-    },
-    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
-  );
-});
-
-// ===== إضافة فرع =====
-document.getElementById('branchCompanySelect').addEventListener('change', (e) => {
-  loadBranches(e.target.value);
-});
-
-function resetBranchForm() {
-  editingBranchIndex = null;
-  document.getElementById('branchName').value = '';
-  document.getElementById('branchLat').value = '';
-  document.getElementById('branchLng').value = '';
-  document.getElementById('branchRadius').value = '150';
-  document.getElementById('btnAddBranch').textContent = 'إضافة الفرع';
-  document.getElementById('btnCancelBranchEdit').classList.add('hidden');
-}
-
-document.getElementById('btnCancelBranchEdit').addEventListener('click', resetBranchForm);
-
-document.getElementById('btnAddBranch').addEventListener('click', async () => {
-  const companyId = document.getElementById('branchCompanySelect').value;
-  const name = document.getElementById('branchName').value.trim();
-  const lat = parseFloat(document.getElementById('branchLat').value);
-  const lng = parseFloat(document.getElementById('branchLng').value);
-  const radiusMeters = parseFloat(document.getElementById('branchRadius').value);
-
-  if (!companyId) { showToast('اختار شركة الأول', 'error'); return; }
-  if (!name) { showToast('اكتب اسم الفرع', 'error'); return; }
-  if (isNaN(lat) || isNaN(lng)) { showToast('خط العرض وخط الطول لازم يكونوا أرقام صحيحة', 'error'); return; }
-  if (isNaN(radiusMeters) || radiusMeters <= 0) { showToast('النطاق لازم يكون رقم أكبر من صفر', 'error'); return; }
-
-  const btn = document.getElementById('btnAddBranch');
-  btn.disabled = true;
-  btn.textContent = editingBranchIndex !== null ? 'جاري الحفظ...' : 'جاري الإضافة...';
-
-  try {
-    const companyRef = doc(db, 'companies', companyId);
-    const companySnap = await getDoc(companyRef);
-    const currentBranches = (companySnap.exists() && companySnap.data().branches) || [];
-
-    let updatedBranches;
-    if (editingBranchIndex !== null) {
-      updatedBranches = currentBranches.map((b, i) => i === editingBranchIndex ? { name, lat, lng, radiusMeters } : b);
-    } else {
-      updatedBranches = [...currentBranches, { name, lat, lng, radiusMeters }];
-    }
-
-    await updateDoc(companyRef, { branches: updatedBranches });
-
-    showToast(editingBranchIndex !== null ? 'تم حفظ تعديل الفرع' : 'تمت إضافة الفرع بنجاح', 'success');
-    resetBranchForm();
-    await loadBranches(companyId);
-  } catch (err) {
-    showToast('حصل خطأ، حاول تاني', 'error');
-    btn.disabled = false;
-    btn.textContent = editingBranchIndex !== null ? 'حفظ التعديل' : 'إضافة الفرع';
-    return;
-  }
-
-  btn.disabled = false;
-});
-
-// ===== عرض فروع شركة معينة =====
-async function loadBranches(companyId) {
-  const listEl = document.getElementById('branchesList');
-  if (!companyId) {
-    listEl.innerHTML = '<div class="empty-state">اختر شركة من فوق الأول</div>';
-    return;
-  }
-
-  listEl.innerHTML = '<div class="empty-state">جاري التحميل...</div>';
-  try {
-    const companySnap = await getDoc(doc(db, 'companies', companyId));
-    const branches = (companySnap.exists() && companySnap.data().branches) || [];
-
-    if (!branches.length) {
-      listEl.innerHTML = '<div class="empty-state">مفيش فروع للشركة دي لسه</div>';
-      return;
-    }
-
-    let html = '';
-    branches.forEach((b, index) => {
-      html += `<div class="employee-item">
-        <div>
-          <div class="name">${escapeHtml(b.name)}</div>
-          <div class="sub">${b.lat}, ${b.lng} — نطاق ${b.radiusMeters} متر</div>
-        </div>
-        <div class="item-actions">
-          <button class="btn-small" data-edit-branch-index="${index}" data-company-id="${companyId}">✏️ تعديل</button>
-          <button class="btn-delete" data-branch-index="${index}" data-company-id="${companyId}">حذف</button>
-        </div>
-      </div>`;
-    });
-    listEl.innerHTML = html;
-
-    listEl.querySelectorAll('.btn-delete').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        deleteBranch(btn.dataset.companyId, parseInt(btn.dataset.branchIndex, 10));
-      });
-    });
-    listEl.querySelectorAll('[data-edit-branch-index]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        startEditBranch(parseInt(btn.dataset.editBranchIndex, 10), branches[parseInt(btn.dataset.editBranchIndex, 10)]);
-      });
-    });
-  } catch (err) {
-    listEl.innerHTML = '<div class="empty-state">تعذر تحميل قائمة الفروع</div>';
-  }
-}
-
-// ===== بدء تعديل فرع (بيعبي الفورم ببياناته) =====
-function startEditBranch(index, branch) {
-  editingBranchIndex = index;
-  document.getElementById('branchName').value = branch.name;
-  document.getElementById('branchLat').value = branch.lat;
-  document.getElementById('branchLng').value = branch.lng;
-  document.getElementById('branchRadius').value = branch.radiusMeters;
-  document.getElementById('btnAddBranch').textContent = 'حفظ التعديل';
-  document.getElementById('btnCancelBranchEdit').classList.remove('hidden');
-  document.getElementById('branchName').scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-
-// ===== مسح فرع =====
-async function deleteBranch(companyId, branchIndex) {
-  const sure = confirm('متأكد إنك عايز تمسح الفرع ده؟');
-  if (!sure) return;
-
-  try {
-    const companyRef = doc(db, 'companies', companyId);
-    const companySnap = await getDoc(companyRef);
-    const currentBranches = (companySnap.exists() && companySnap.data().branches) || [];
-    const updatedBranches = currentBranches.filter((_, i) => i !== branchIndex);
-
-    await updateDoc(companyRef, { branches: updatedBranches });
-    showToast('تم مسح الفرع بنجاح', 'success');
-    await loadBranches(companyId);
-  } catch (err) {
-    showToast('حصل خطأ أثناء المسح', 'error');
-  }
-}
 </script>
 </body>
 </html>
