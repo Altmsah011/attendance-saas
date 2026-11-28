@@ -336,6 +336,11 @@ onAuthStateChanged(auth, async (user) => {
     companyData = companySnap.data();
     employeeData = employeeSnap.data();
 
+    if (companyData.status === 'Suspended') {
+      showGate('خدمة الحضور موقوفة لشركتك حالياً، تواصل مع الدعم');
+      return;
+    }
+
     if (employeeData.status !== 'Active') {
       showGate('حسابك موقوف حالياً، كلم مدير الشركة');
       return;
@@ -541,7 +546,9 @@ document.getElementById('btnClockOut').addEventListener('click', async () => {
     if (todayClockInMs) {
       total = (now - todayClockInMs) / (1000 * 60 * 60);
     }
-    const overtime = total > DAILY_STANDARD_HOURS ? total - DAILY_STANDARD_HOURS : 0;
+    // ساعات الشغل القياسية من إعدادات الشركة (الافتراضي 8)
+    const dailyHours = Number(companyData && companyData.dailyHours) > 0 ? Number(companyData.dailyHours) : DAILY_STANDARD_HOURS;
+    const overtime = total > dailyHours ? total - dailyHours : 0;
 
     const updates = {
       clockOut: timeStr,
